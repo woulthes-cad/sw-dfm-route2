@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark evaluation toolkit, please cite it as below."
+title: "sw-dfm-route2: Deterministic B-Rep Zero-Drift Gates for Native SolidWorks DFM/ECO Redesign"
+version: "1.1.0"
+date-released: "2026-12-27"
+license: "MIT"
+repository-code: "https://github.com/woulthes-cad/sw-dfm-route2"
+url: "https://woulthes-cad.github.io/sw-dfm-route2/"
+authors:
+  - family-names: "Zhang"
+    given-names: "Chunhao"
+    affiliation: "Shenyang Jianzhu University"
+keywords:
+  - "SolidWorks"
+  - "B-Rep"
+  - "DFM"
+  - "CAD Agent"
+  - "Deterministic Verification"
+  - "CNC Machining"
