@@ -39,6 +39,7 @@ DEFAULT_MANIFEST = Path(__file__).resolve().parent / "manifests" / "blind_pool_3
 PERMISSIVE_LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC-BY-4.0", "CERN-OHL-P-2.0", "ISC"}
 COPYLEFT_LICENSES = {"GPL-3.0", "GPL-2.0", "AGPL-3.0", "LGPL-3.0", "CERN-OHL-S-2.0"}
 ALLOWED_EXTS = {".sldprt"}
+ALLOWED_HOSTS = {"raw.githubusercontent.com", "objects.githubusercontent.com"}
 SAFE_PART_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 DEFAULT_MAX_BYTES = 50 * 1024 * 1024  # 50 MiB
 
@@ -101,6 +102,8 @@ def _validate_https_host(url: str) -> None:
     host = parsed.hostname.lower()
     if host in {"localhost", "127.0.0.1", "::1"}:
         raise ValueError(f"Refusing loopback redirect/target host: {host!r}")
+    if host not in ALLOWED_HOSTS:
+        raise ValueError(f"Untrusted download host {host!r}; allowed: {sorted(ALLOWED_HOSTS)}")
     try:
         ip = ipaddress.ip_address(host)
         if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
@@ -108,7 +111,6 @@ def _validate_https_host(url: str) -> None:
     except ValueError as exc:
         if "Refusing non-public" in str(exc):
             raise
-        # hostname (not an IP literal): allowed if https
         pass
 
 
