@@ -1,0 +1,37 @@
+[
+  {
+    "part_id": "P6_reducer_base",
+    "source_repo": "147y111/SolidWorks-Modeling-Portfolio",
+    "license": "GitHub Public (No SPDX; public release replaced by download script + SHA256)",
+    "source_sha256": "423e461d2049397904bac20b7e9884bc7dbde9b19a5ff072df701d3d6d61eef2",
+    "eco_zh": "本件为减速器下箱座，单件小批量三轴 CNC 加工需降本并减少装夹次数。要求：侧面 M10 为排油螺塞孔、端面 M3 及对应特征为端盖装配结构，均不可删除；底面贴合机架，允许消除底面非功能减重凹槽；内腔小圆角允许在保证装配前提下适当放大以消除 EDM；外侧/轴承座安装特征不可随意修改；尽量避免抑制有下游子特征的高危节点。"
+  },
+  {
+    "part_id": "P5_ribbed_servo_bracket",
+    "source_repo": "internal_benchmark_P5",
+    "license": "Project benchmark",
+    "source_sha256": "88fbcf8b61e36bd8cbb8b4d1bcdb008773a1f579c8a2515a256646b036f0c04e",
+    "eco_zh": "本件为伺服电机 L 型安装支架，单件小批量三轴 CNC 加工需降本、消除 EDM 并减少装夹次数。要求：立板与底板的伺服安装孔、定位销孔均属功能装配结构不可删除；减重腔体内部竖向尖角允许补加圆角以消除电火花清角；底面外缘非功能倒角允许直接抑制以消除反面装夹；尽量避免抑制有下游子特征的节点。"
+  },
+  {
+    "part_id": "P4_servo_bearing_housing",
+    "source_repo": "internal_benchmark_P4",
+    "license": "Project benchmark",
+    "source_sha256": "e3d12abe8ab55f011e046e4bce8a4e0ea6e614170735385f90a4332419c2b13c",
+    "eco_zh": "本件为伺服轴承端盖，单件小批量三轴 CNC 加工需降本、消除 EDM 并减少装夹次数。要求：中心轴承孔及侧面交叉润滑油孔属核心功能通道不可删除；减重腔体内部竖向 90 度尖角允许补加圆角以消除电火花清角；底面外缘非功能倒角允许直接抑制以减少一次翻面装夹；尽量避免抑制有下游子特征的节点。"
+  },
+  {
+    "part_id": "printnc_z_motor_mount",
+    "source_repo": "bhowiebkr/PrintNC_Solidworks",
+    "license": "CC-BY-4.0",
+    "source_sha256": "c386f16599b70c065d368d45d9eab91e344097904dbdebe02d3b012788abf555",
+    "eco_zh": "本件为开源 CNC 机床 Z 轴电机安装座（纯单实体机加件），单件小批量三轴 CNC 加工需降本并消除电火花清角。要求：电机轴孔、安装螺栓孔系及所有带下游子特征的高危节点均不可删除；内部方腔竖向尖角允许补加圆角以实现三轴立铣直接成形；其余功能安装切口予以保护。"
+  },
+  {
+    "part_id": "gearbox_housing",
+    "source_repo": "zyadkhalafamen/shaft-mounted-gearbox-solidworks",
+    "license": "GitHub Public (No SPDX; public release replaced by download script + SHA256)",
+    "source_sha256": "613890c6924db8dd67290ebb48386fe25826c165ce8fc8833b2336aa3bee9f44",
+    "eco_zh": "本件为轴装减速器箱体，单件小批量三轴 CNC 加工需降本。要求：侧面 M10 螺纹孔、M5 钢丝螺套孔及轴承通孔系属核心功能装配结构不可删除；内腔深竖向过渡圆角允许在保证重建干净的前提下适当放大以改善刀具长径比；尽量避免抑制有下游子特征的高危节点。"
+  }
+]

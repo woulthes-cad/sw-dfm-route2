@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# SolidWorks & CAD temporary / lock files
+~$*.SLDPRT
+~$*.SLDASM
+*.SLDPRT
+*.SLDASM
+*.STEP
+*.STP
+
+# Local secrets & environment
+.env
+.env.*
+*.credentials.yaml
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

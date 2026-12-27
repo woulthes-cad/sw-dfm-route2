@@ -1,0 +1,9 @@
+# Core offline & evaluation dependencies (cross-platform, runs all 86 offline tests)
+numpy>=1.24,<2.2
+matplotlib>=3.7,<3.10
+Pillow>=10.0
+pytest>=7.4
+
+# Windows + SolidWorks 2026 COM runtime dependencies (required only for live CAD execution)
+# pywin32>=306; platform_system == "Windows"
+# psutil>=5.9; platform_system == "Windows"

@@ -1,0 +1,200 @@
+[
+  {
+    "part_id": "B01_openamr_cover_flange",
+    "repo_name": "openAMRobot/openamr-platform-hw",
+    "part_category": "flange",
+    "eco_draft_zh": "该零件为移动机器人底盘顶盖连接法兰，请在不改变顶盖配合基准面、定位止口及全部周向紧固安装孔位与孔径的前提下，进行三轴 CNC 降本改型：允许将非配合区凹槽/阶梯处的极小内圆角或尖角清根放大以适配常规立铣刀并消除电火花（EDM）清角；若存在非装配必需的装饰性倒角或局部减重特征，可在保证刚度与装配间隙的前提下简化以减少装夹翻面次数与加工工时。"
+  },
+  {
+    "part_id": "B02_openamr_wheel_bracket_outer",
+    "repo_name": "openAMRobot/openamr-platform-hw",
+    "part_category": "wheel_bracket",
+    "eco_draft_zh": "该零件为移动底盘驱动轮组外侧支架，请严格保留轮轴/轴承安装孔位、同轴配合面及与底盘相连的安装基准面和螺栓孔，开展三轴 CNC 加工降本优化：允许对型腔及筋板根部的过小内圆角/尖角进行清根放大以消除 EDM 需求；在满足结构承载与运动包络间隙的前提下，可按常规机加工艺简化非功能性倒角或难以单向铣削的局部减重特征，力求降低装夹次数与总制造成本。"
+  },
+  {
+    "part_id": "B03_openamr_motor_bracket",
+    "repo_name": "openAMRobot/openamr-platform-hw",
+    "part_category": "motor_mount",
+    "eco_draft_zh": "该零件为移动机器人驱动电机安装座，请确保电机止口定位孔、电机端面安装螺孔及底座固定安装孔的位置与公称尺寸不变，进行三轴 CNC 降本设计：允许在避让电机本体与紧固件头部的条件下，放大内凹转角小圆角以消除 EDM 加工并改用更大直径立铣刀；如存在非功能性倒角或非必要侧向局部特征，可在不影响装配的前提下适度简化以减少换面装夹。"
+  },
+  {
+    "part_id": "B04_openamr_center_bracket",
+    "repo_name": "openAMRobot/openamr-platform-hw",
+    "part_category": "structural_bracket",
+    "eco_draft_zh": "该零件为移动底盘中心主承重支架，请保持与左右轮组支架及主框架对接的全部安装基准面、定位孔和紧固孔位完整不可破坏，开展三轴 CNC 加工降本：允许对内部减重腔和筋位交汇处的小内圆角/尖角进行合理放大以消除 EDM 清根并提升粗精铣效率；在维持整体装配界面与结构刚度前提下，可优化非功能性倒角或多余装夹方向的局部特征以降低装夹与切削成本。"
+  },
+  {
+    "part_id": "B05_joystick_bearing_carrier",
+    "repo_name": "rdbeerman/Joystick-Gimbal",
+    "part_category": "bearing_housing",
+    "eco_draft_zh": "该零件为双轴摇杆云台核心轴承座，必须严格保护轴承孔径、同轴度基准面及与相邻摇臂/电位器配合的安装孔位，进行三轴 CNC 降本改型：允许在不干涉轴承外圈、轴肩及紧固件的前提下，对非配合区凹槽与内角的小圆角进行放大以消除 EDM 需求；如存在非装配必需的倒角或增加翻面装夹的次要特征，可按常规三轴机加工艺予以简化。"
+  },
+  {
+    "part_id": "B06_joystick_gimbal_frame",
+    "repo_name": "rdbeerman/Joystick-Gimbal",
+    "part_category": "gimbal_bracket",
+    "eco_draft_zh": "该零件为摇杆云台主框架结构件，请确保框架底面安装孔、轴系支承孔位及内部机构运动包络空间不受破坏，进行三轴 CNC 降本优化：允许将内腔转角与加强筋根部的过小内圆角清根放大至常规立铣刀半径，消除 EDM 工序；在不影响外部壳体配合与内部活动件间隙的前提下，可对非功能性外观倒角或冗余局部减重特征做工艺简化以减少装夹次数。"
+  },
+  {
+    "part_id": "B07_joystick_lever_arm",
+    "repo_name": "rdbeerman/Joystick-Gimbal",
+    "part_category": "linkage_arm",
+    "eco_draft_zh": "该零件为摇杆云台回中机构摇臂连杆，请严格保留枢轴孔、滚轮/弹簧挂点孔位及关键传动杠杆中心距，开展三轴 CNC 降本改进：允许在避让枢轴与凸轮接触区的前提下，对内凹槽角与台阶根部的小圆角进行放大以消除 EDM 清角并提升铣削进给；对非配合区域的装饰性倒角或局部工艺特征，可在保证运动不干涉前提下适当简化以降低加工工时。"
+  },
+  {
+    "part_id": "B08_gimbalpaper_fork",
+    "repo_name": "ftessari23/GimbalPaper",
+    "part_category": "gimbal_fork",
+    "eco_draft_zh": "该零件为机器人腕部云台装置的叉架结构件，请严格保护两侧同轴轴承安装孔、销轴配合孔及底部连接基准面，进行三轴 CNC 降本改型：允许在不干涉轴承座与内部旋转件摆动范围的前提下，放大叉架内侧根部的极小内圆角以消除 EDM 加工；若存在非装配必需的倒角或次要减重槽，可在保证刚度和转动间隙的条件下简化以减少翻面装夹。"
+  },
+  {
+    "part_id": "B09_gimbalpaper_orbit",
+    "repo_name": "ftessari23/GimbalPaper",
+    "part_category": "gimbal_bracket",
+    "eco_draft_zh": "该零件为三自由度云台装置的轨道支架，请确保与上下轨道及轴承配合的关键安装孔位、回转中心基准面和滑轨配合面不变，进行三轴 CNC 降本优化：允许对内凹槽位与台阶根部的小圆角进行清根放大，消除 EDM 清角并降低细长刀具风险；在满足机构全行程运动不干涉前提下，可适度简化非功能性倒角或局部非承力工艺特征以降低装夹与切削成本。"
+  },
+  {
+    "part_id": "B10_gimbalpaper_iiwa_connector",
+    "repo_name": "ftessari23/GimbalPaper",
+    "part_category": "flange",
+    "eco_draft_zh": "该零件为机械臂末端转接法兰，请严格保留与机械臂末端法兰和云台基座对接的全部定位止口、端面贴合面及螺栓孔圆周分布，进行三轴 CNC 降本优化：允许对法兰台阶根部或内凹槽的过小内圆角进行放大以消除 EDM 需求并提高铣削效率；在确保紧固件扳手空间与装配贴合的前提下，可简化非功能性边缘倒角或次要加工方向上的非必需特征。"
+  },
+  {
+    "part_id": "B11_simplearm_shoulder",
+    "repo_name": "MOGI-ROS/Week-9-10-Simple-arm",
+    "part_category": "robot_joint",
+    "eco_draft_zh": "该零件为机械臂肩部关节座，请保持底座回转配合面、大臂俯仰铰接轴孔及关节中心距尺寸不可改动，进行三轴 CNC 降本改型：允许在不影响大臂转动包络与紧固件装配的条件下，将关节槽腔内凹小圆角或尖角清根放大以消除 EDM 清角；若存在非装配必需的局部倒角或非承力减重特征，可在保证结构刚度前提下简化以减少装夹次数。"
+  },
+  {
+    "part_id": "B12_simplearm_upper_arm",
+    "repo_name": "MOGI-ROS/Week-9-10-Simple-arm",
+    "part_category": "linkage_arm",
+    "eco_draft_zh": "该零件为机械臂大臂连杆，请严格维持两端关节轴孔中心距、孔径及端面贴合配合面不变，进行三轴 CNC 加工降本：允许对连杆腔体或阶梯过渡处的小内圆角进行放大以消除 EDM 需求并提高刀具刚性；在满足连杆抗弯刚度与相邻关节转动间隙的前提下，可按常规三轴机加工艺优化非功能性倒角或多余方向的局部特征。"
+  },
+  {
+    "part_id": "B13_nigel_drive_motor_mount",
+    "repo_name": "AutoDRIVE-Ecosystem/Nigel-CAD",
+    "part_category": "motor_mount",
+    "eco_draft_zh": "该零件为移动平台驱动电机安装座，请严格保护电机定位安装面、电机固定孔及与底盘连接的螺栓孔位不变，进行三轴 CNC 降本优化：允许在避让电机壳体与紧固件的前提下，放大内凹转角及筋根处的小圆角以消除 EDM 清角；若存在非功能性倒角或增加翻面装夹的局部次要特征，可在不破坏装配定位的前提下予以简化。"
+  },
+  {
+    "part_id": "B14_nigel_rplidar_adapter",
+    "repo_name": "AutoDRIVE-Ecosystem/Nigel-CAD",
+    "part_category": "flange",
+    "eco_draft_zh": "该零件为激光雷达安装转接法兰，请确保雷达本体安装螺孔、底座固定孔位及顶底安装基准面的平行度与贴合关系不变，进行三轴 CNC 降本改型：允许对凹槽或过线开口处的小内圆角进行清根放大以适配常规立铣刀并消除 EDM；在不影响雷达视野、线缆通过及紧固件安装的前提下，可适当简化非功能性倒角或局部特征以降低加工成本。"
+  },
+  {
+    "part_id": "B15_shrimprov_gripper_flange",
+    "repo_name": "iowqi/ShrimpROV",
+    "part_category": "flange",
+    "eco_draft_zh": "该零件为水下机器人末端夹爪固定法兰，请严格保留与机械臂及夹爪对接的定位基准面、中心定位止口及全部周向连接螺孔，进行三轴 CNC 降本改型：允许在不干涉紧固件头与夹爪本体的前提下，放大内凹槽角与台阶根部的极小内圆角以消除 EDM 清角；若存在非装配必需的倒角或增加额外装夹方向的局部特征，可在保证连接刚度前提下适度简化。"
+  },
+  {
+    "part_id": "B16_shrimprov_airtight_fitting",
+    "repo_name": "iowqi/ShrimpROV",
+    "part_category": "valve_manifold",
+    "eco_draft_zh": "该零件为水下机器人耐压舱气密接头/阀块，请严格保留密封端面、流体通道通径、密封槽及紧固安装孔位不可破坏，开展 CNC 降本优化：允许对非密封配合区的内凹转角小圆角进行合理放大以消除 EDM 需求并改善刀具可达性；在确保耐压密封可靠性与管路装配空间的前提下，可简化非功能性外部倒角或次要装夹方向上的非必要特征。"
+  },
+  {
+    "part_id": "B17_viam_rplidar_a3_adapter",
+    "repo_name": "viamrobotics/Rover-VR1",
+    "part_category": "sensor_mount",
+    "eco_draft_zh": "该零件为移动机器人激光雷达转接底座，请严格保持雷达安装螺孔分布、底盘固定安装孔及上下装配基准面不变，进行三轴 CNC 降本改型：允许对凹腔及阶梯内角的小圆角进行清根放大，以消除 EDM 加工并提升立铣刀切削效率；在不影响传感器视野、线束避让与紧固件安装的条件下，可简化非功能性倒角或减少非主装夹面上的次要特征。"
+  },
+  {
+    "part_id": "B18_hku_tendon_winding_wheel",
+    "repo_name": "arclab-hku/AeCoM_Aerial-Continuum-Manipulator",
+    "part_category": "rotor_hub",
+    "eco_draft_zh": "该零件为连续体机械臂绳驱绕线轮毂，请严格保护中心电机轴孔、键槽/顶丝紧固孔及绕线工作槽的几何尺寸与定位基准，进行 CNC 降本优化：允许在不影响驱动索缠绕与电机轴配合的前提下，将非工作区凹槽或轮辐减重腔的极小内圆角放大以消除 EDM 工序；对非功能性倒角或多余装夹方向的局部装饰特征，可在保证动平衡与结构强度前提下适当简化。"
+  },
+  {
+    "part_id": "B2_01_printnc_ballscrew_nut_block",
+    "repo_name": "bhowiebkr/PrintNC_Solidworks",
+    "part_category": "cnc_nut_block",
+    "eco_draft_zh": "该零件为 CNC 机床滚珠丝杠螺母安装座，请严格保留丝杠螺母中心配合孔、端面安装螺孔及与滑台连接的安装基准面和螺栓孔位，开展三轴 CNC 降本改型：允许在不干涉螺母法兰与紧固件的前提下，放大非配合区凹槽与台阶根部的过小内圆角以消除 EDM 清角并改用更大直径立铣刀；如存在非装配必需的外观倒角或次要装夹方向的局部特征，可在保证刚度与安装精度前提下简化以减少翻面装夹。"
+  },
+  {
+    "part_id": "B2_02_printnc_bk12_block",
+    "repo_name": "bhowiebkr/PrintNC_Solidworks",
+    "part_category": "bearing_block",
+    "eco_draft_zh": "该零件为 CNC 机床滚珠丝杠 BK12 固定端轴承安装块，请严格保护与 BK12 轴承座贴合的定位基准面、中心通孔及全部连接安装螺孔位置，进行三轴 CNC 加工降本优化：允许对阶梯过渡处或内部减重凹槽的极小内圆角清根放大以消除 EDM 需求并提升切削进给；在满足轴向承载刚度与装配间隙的条件下，可按常规三轴机加工艺简化非功能性倒角或冗余方向特征。"
+  },
+  {
+    "part_id": "B2_03_printnc_bk12_block_gantry",
+    "repo_name": "bhowiebkr/PrintNC_Solidworks",
+    "part_category": "bearing_block",
+    "eco_draft_zh": "该零件为 CNC 龙门横梁 BK12 轴承座安装块，请确保与龙门方管贴合的安装基准面、BK12 轴承座螺孔分布及丝杠轴线对中位置不可破坏，进行三轴 CNC 降本改型：允许在避让轴承座本体与紧固件头部的条件下，将凹槽及台阶内角的小圆角放大以适配常规立铣刀并消除 EDM；对非装配必需的边缘倒角或额外装夹面上的次要特征，可在保证刚度前提下适当简化。"
+  },
+  {
+    "part_id": "B2_04_printnc_nema23_mount",
+    "repo_name": "bhowiebkr/PrintNC_Solidworks",
+    "part_category": "motor_mount",
+    "eco_draft_zh": "该零件为 CNC 机床 NEMA23 驱动电机安装座，请严格保留电机前端止口定位孔、四角电机安装孔、联轴器避让内腔及底座安装孔位，开展三轴 CNC 降本优化：允许对电机腔体转角与筋根处的过小内圆角进行清根放大以消除 EDM 工序并提升粗精铣效率；在保证联轴器转动间隙与结构刚度前提下，可简化非功能性倒角或次要装夹方向上的非必需特征。"
+  },
+  {
+    "part_id": "B2_05_nist_ctc_01",
+    "repo_name": "Wintaru/model_viewer",
+    "part_category": "cnc_benchmark_housing",
+    "eco_draft_zh": "该零件为多腔体机械结构壳体/基准块，请严格保留底面主定位基准面、核心通孔/定位孔位及主要配合端面的位置与尺寸，进行三轴 CNC 加工降本改型：允许在不破坏核心装配孔系与功能配合面的前提下，将深腔与台阶根部的极小内圆角或尖角清根放大以消除电火花（EDM）清角并改善刀具长径比；对非功能性倒角或增加额外翻面装夹的次要局部特征，可按常规三轴机加工艺予以简化。"
+  },
+  {
+    "part_id": "B2_06_eurobot_base_slide",
+    "repo_name": "Eurobot-2026-CAD-departement/slide",
+    "part_category": "cnc_slide_base",
+    "eco_draft_zh": "该零件为机器人直线滑台 CNC 机加底座，请严格保护底面装配基准、立柱/导轨定位安装孔位及关键定位槽宽，开展三轴 CNC 降本优化：允许在避让紧固件与导轨基座的前提下，将内凹槽角与阶梯根部的过小内圆角清根放大以消除 EDM 需求并改用大直径铣刀；若存在非装配必需的装饰性倒角或非主装夹面上的次要减重特征，可在保证滑台刚度前提下简化以减少装夹次数。"
+  },
+  {
+    "part_id": "B2_07_eurobot_weighted_base",
+    "repo_name": "Eurobot-2026-CAD-departement/slide",
+    "part_category": "cnc_structural_block",
+    "eco_draft_zh": "该零件为机器人 CNC 机加配重基座块，请严格保留与底盘框架对接的安装基准面、定位特征及全部紧固螺栓孔位，进行三轴 CNC 降本改型：允许对内凹槽位与阶梯根部的小内圆角进行放大以消除 EDM 清根并提高材料去除率；在不显著损失配重质量与装配贴合可靠性的前提下，可简化非功能性边缘倒角或多余装夹方向上的局部特征以降低工时。"
+  },
+  {
+    "part_id": "B2_08_go2_arc_swiss",
+    "repo_name": "zhechen003/GO2-EDU-sensor_layout",
+    "part_category": "quick_release_clamp",
+    "eco_draft_zh": "该零件为四足机器人传感器快装套件的阿卡燕尾夹座，请严格保留燕尾夹持斜面、锁紧基准面及底面/顶面安装螺孔位置，开展三轴 CNC 降本优化：允许在不影响燕尾滑入配合与紧固件装配的前提下，对凹槽及内角处过小内圆角进行放大以消除 EDM 清角；若存在非装配必需的外观倒角或次要加工方向的局部特征，可在保证锁紧刚度前提下适当简化以降低装夹次数。"
+  },
+  {
+    "part_id": "B2_09_go2_lidar_support",
+    "repo_name": "zhechen003/GO2-EDU-sensor_layout",
+    "part_category": "sensor_mount",
+    "eco_draft_zh": "该零件为四足机器人激光雷达安装支架，请严格保护激光雷达安装基准面、雷达固定螺孔及底座快装连接孔位不变，进行三轴 CNC 降本改型：允许对凹腔及筋板根部的过小内圆角清根放大以适配常规立铣刀并消除 EDM；在确保激光雷达视场角无遮挡、走线顺畅及结构抗振刚度的条件下，可简化非功能性倒角或多余装夹面上的次要特征。"
+  },
+  {
+    "part_id": "B2_10_go2_camera_support",
+    "repo_name": "zhechen003/GO2-EDU-sensor_layout",
+    "part_category": "sensor_mount",
+    "eco_draft_zh": "该零件为四足机器人视觉相机安装支架，请严格保留相机固定孔位、视角定位基准面及与主机平台连接的安装孔，进行三轴 CNC 加工降本优化：允许在不干涉相机本体与接插件的前提下，将内凹转角小圆角放大以消除 EDM 清根并提高铣削效率；对非功能性倒角或增加翻面装夹的局部减重特征，可在保证刚度前提下按常规三轴工艺简化。"
+  },
+  {
+    "part_id": "B2_11_guto_frasaufgabe_fi04",
+    "repo_name": "gutobiogit/SolidWorks",
+    "part_category": "cnc_milling_block",
+    "eco_draft_zh": "该零件为多特征 CNC 铣削结构块，请严格保护主定位基准面、核心通孔/定位孔系及功能阶梯配合面的几何位置，进行三轴 CNC 降本优化：允许将腔体及阶梯内角处的极小内圆角或尖角清根放大至常规立铣刀半径以消除 EDM 工序；在不破坏基准定位与主要装配孔位的前提下，可简化非功能性倒角或减少非主装夹面上的次要加工特征以降低装夹与切削成本。"
+  },
+  {
+    "part_id": "B2_12_guto_wangenplatte",
+    "repo_name": "gutobiogit/SolidWorks",
+    "part_category": "press_side_frame",
+    "eco_draft_zh": "该零件为机械压力机右侧承重墙板支架，请严格保留轴承支承孔、导向拉杆安装孔、底座固定面及各轴孔中心距不变，进行三轴 CNC 降本改型：允许在避让传动轴与紧固件的前提下，对凹槽及台阶根部的小内圆角进行清根放大以消除 EDM 清角；若存在非承力区装饰性倒角或增加翻面装夹的局部次要特征，可在保证机架刚度前提下适当简化。"
+  },
+  {
+    "part_id": "B2_13_guto_stempel",
+    "repo_name": "gutobiogit/SolidWorks",
+    "part_category": "press_ram_block",
+    "eco_draft_zh": "该零件为机械压力机导向滑块/压头主体，请严格保护导向滑动配合面、推杆连接孔及压头安装基准面不变，开展三轴 CNC 加工降本优化：允许对非配合区凹槽及阶梯过渡处的小内圆角进行合理放大以消除 EDM 需求并提高刀具刚性；在不影响导向精度与压头装配的前提下，可简化非功能性倒角或次要装夹方向上的非必要特征。"
+  },
+  {
+    "part_id": "B2_14_pgeki1_box",
+    "repo_name": "lpp12138/PGEKI1_MechData",
+    "part_category": "cnc_enclosure_housing",
+    "eco_draft_zh": "该零件为控制器机加主腔体壳体，请严格保留内部 PCB/模组安装柱孔位、外部接口开孔位置及顶盖贴合密封基准面，开展三轴 CNC 降本改型：允许在不干涉内部元器件包络的前提下，放大深腔四角与筋板根部的过小内圆角以消除 EDM 清角并降低细长刀具振动；对非装配必需的外观倒角或增加额外翻面装夹的局部特征，可按常规三轴工艺简化。"
+  },
+  {
+    "part_id": "B2_15_laser_motor_clipper",
+    "repo_name": "lukaprijatelj/CNC-Laser-Engraver",
+    "part_category": "motor_clamp_bracket",
+    "eco_draft_zh": "该零件为 CNC 雕刻机驱动电机夹紧支座，请严格保留电机夹持孔径、电机安装螺孔及与滑台连接的定位基准面和安装孔，进行三轴 CNC 降本优化：允许在避让电机壳体与紧固件的前提下，将内凹槽角与台阶根部的极小内圆角放大以消除 EDM 需求；如存在非功能性倒角或次要方向上的非必需特征，可在保证夹持刚度前提下简化以减少装夹次数。"
+  }
+]
