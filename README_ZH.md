@@ -15,7 +15,7 @@
 </div>
 
 <!-- DEMO_VIDEO_SLOT -->
-> **55 秒 1080p 全自动演示视频**：[`assets/demo/route2_demo_60s.mp4`](assets/demo/route2_demo_60s.mp4) *(H.264 1080p @ 24fps，上传 GitHub 后可直接拖入内联播放)* · **英文技术报告**：[LaTeX 源码](docs/tech_report/route2_tech_report.tex) | [Markdown 版](docs/tech_report/route2_tech_report.md)
+> **24 秒 1080p 真动效演示视频**：[`assets/demo/route2_demo.mp4`](assets/demo/route2_demo.mp4) *(H.264 1080p @ 30fps，含 Before/After 卷帘特写、20%→0% SFR 消融高亮、看板真图实录)* · **英文技术报告**：[LaTeX 源码](docs/tech_report/route2_tech_report.tex) | [Markdown 版](docs/tech_report/route2_tech_report.md)
 
 ---
 

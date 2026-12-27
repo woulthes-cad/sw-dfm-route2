@@ -15,7 +15,7 @@
 </div>
 
 <!-- DEMO_VIDEO_SLOT -->
-> **55-Second 1080p Auto-Synthesized Demo Video**: [`assets/demo/route2_demo_60s.mp4`](assets/demo/route2_demo_60s.mp4) *(H.264 1080p @ 24fps — drag & drop onto GitHub README for inline playback)* · **Technical Report**: [LaTeX Source](docs/tech_report/route2_tech_report.tex) | [Markdown Edition](docs/tech_report/route2_tech_report.md)
+> **24-Second 1080p Demo Video**: [`assets/demo/route2_demo.mp4`](assets/demo/route2_demo.mp4) *(H.264 1080p @ 30fps — Before/After curtain wipes, 20%→0% SFR ablation, live Edge CDP dashboard captures)* · **Technical Report**: [LaTeX Source](docs/tech_report/route2_tech_report.tex) | [Markdown Edition](docs/tech_report/route2_tech_report.md)
 
 ---
 
