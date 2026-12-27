@@ -1,235 +1,341 @@
 {
-  "variant": "Ablation_NoSpatial",
+  "variant": "Ablation_NoSpatial vs Full_Route2 (paired)",
   "base_commit": "08d6b44",
-  "note": "Raw per-feature decisions from the 10-part Ablation_NoSpatial runs (total decisions = 42). Full Route 2 paired plans were stored outside ablation_v1/full; decision equivalence (0/42 diffs) reflects the recorded comparison against the baseline 08d6b44 plans.",
   "parts_count": 10,
+  "paired_parts_count": 10,
   "total_decisions": 42,
+  "total_diffs": 0,
+  "note": "Paired comparison across 10 ablation parts (42 decisions). Full decisions sourced from blind_run_v1 (5 Batch-1 parts) and bench_v1_1 (5 benchmark parts).",
   "parts": [
     {
-      "part_id": "gimbal_core_bearing_carrier",
+      "part_id": "B05_joystick_bearing_carrier",
+      "paired_full_source": "blind_run_v1",
       "decision_count": 1,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Вырез-Вытянуть1",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         }
       ]
     },
     {
-      "part_id": "gimbal_lever_arm",
+      "part_id": "B07_joystick_lever_arm",
+      "paired_full_source": "blind_run_v1",
       "decision_count": 4,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Скругление15",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "Скругление18",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "Фаска1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Вырез-Вытянуть8",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         }
       ]
     },
     {
-      "part_id": "fork",
+      "part_id": "B08_gimbalpaper_fork",
+      "paired_full_source": "blind_run_v1",
       "decision_count": 5,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Cut-Extrude7",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude5",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude4",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude8",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         }
       ]
     },
     {
-      "part_id": "iiwa_connector",
+      "part_id": "B10_gimbalpaper_iiwa_connector",
+      "paired_full_source": "blind_run_v1",
       "decision_count": 3,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Chamfer1",
-          "decision": "ALLOW_SUPPRESS"
+          "nospatial_decision": "ALLOW_SUPPRESS",
+          "full_decision": "ALLOW_SUPPRESS",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude2",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         }
       ]
     },
     {
-      "part_id": "气密接头",
+      "part_id": "B16_shrimprov_airtight_fitting",
+      "paired_full_source": "blind_run_v1",
       "decision_count": 2,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Revolve1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Chamfer2",
-          "decision": "ALLOW_SUPPRESS"
+          "nospatial_decision": "ALLOW_SUPPRESS",
+          "full_decision": "ALLOW_SUPPRESS",
+          "diff": false
         }
       ]
     },
     {
       "part_id": "gearbox_housing",
+      "paired_full_source": "bench_v1_1",
       "decision_count": 6,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Fillet10",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "Fillet11",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "Tap Drill for M5 Helicoil1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Tap Drill for M10 Tap1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude2",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude3",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         }
       ]
     },
     {
       "part_id": "P4_servo_bearing_housing",
+      "paired_full_source": "bench_v1_1",
       "decision_count": 4,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "切除-拉伸4",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸7",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "倒角1",
-          "decision": "ALLOW_SUPPRESS"
+          "nospatial_decision": "ALLOW_SUPPRESS",
+          "full_decision": "ALLOW_SUPPRESS",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸3",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         }
       ]
     },
     {
       "part_id": "P5_ribbed_servo_bracket",
+      "paired_full_source": "bench_v1_1",
       "decision_count": 5,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "切除-拉伸7",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸2",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸3",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "倒角1",
-          "decision": "ALLOW_SUPPRESS"
+          "nospatial_decision": "ALLOW_SUPPRESS",
+          "full_decision": "ALLOW_SUPPRESS",
+          "diff": false
         }
       ]
     },
     {
       "part_id": "P6_reducer_base",
+      "paired_full_source": "bench_v1_1",
       "decision_count": 6,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "切除-拉伸1",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "圆角9",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         },
         {
           "feature_name": "M3 螺纹孔1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸9",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "M10 螺纹孔1",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "切除-拉伸8",
-          "decision": "ALLOW_SUPPRESS"
+          "nospatial_decision": "ALLOW_SUPPRESS",
+          "full_decision": "ALLOW_SUPPRESS",
+          "diff": false
         }
       ]
     },
     {
       "part_id": "printnc_z_motor_mount",
+      "paired_full_source": "bench_v1_1",
       "decision_count": 6,
+      "diff_count": 0,
       "decisions": [
         {
           "feature_name": "Cut-Extrude7",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude8",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude4",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude5",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude6",
-          "decision": "KEEP_PROTECTED"
+          "nospatial_decision": "KEEP_PROTECTED",
+          "full_decision": "KEEP_PROTECTED",
+          "diff": false
         },
         {
           "feature_name": "Cut-Extrude3",
-          "decision": "ALLOW_CORNER_RELIEF"
+          "nospatial_decision": "ALLOW_CORNER_RELIEF",
+          "full_decision": "ALLOW_CORNER_RELIEF",
+          "diff": false
         }
       ]
     }

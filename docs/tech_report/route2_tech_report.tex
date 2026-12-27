@@ -104,7 +104,7 @@ To isolate the impact of spatial B-Rep context and deterministic protection gate
 \end{figure}
 
 \section{Honest Failure Taxonomy and Boundaries}
-During \texttt{v1.1} blind execution, three unseen parts triggered real-time protected-surface rollbacks and closed cleanly with \textbf{0 final drift}: \texttt{B07\_joystick\_lever\_arm} (3 rollbacks on \texttt{Вырез-Вытянуть8}, final $-50.18\%$), \texttt{B2\_08\_go2\_arc\_swiss} (6 rollbacks on \texttt{切除-拉伸4}, final $0.00\%$), and \texttt{B2\_09\_go2\_lidar\_support} (3 rollbacks on \texttt{切除-拉伸2}, final $0.00\%$).
+During \texttt{v1.1} same-pool regression, three parts triggered real-time protected-surface rollbacks and closed with \textbf{no above-threshold drift observed across the 3 protected metrics}: \texttt{B07\_joystick\_lever\_arm} (3 rollbacks on \texttt{Вырез-Вытянуть8}, final $-50.18\%$), \texttt{B2\_08\_go2\_arc\_swiss} (6 rollbacks on \texttt{切除-拉伸4}, final $0.00\%$), and \texttt{B2\_09\_go2\_lidar\_support} (3 rollbacks on \texttt{切除-拉伸2}, final $0.00\%$).
 
 \begin{figure}[htbp]
   \centering

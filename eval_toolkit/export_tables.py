@@ -102,22 +102,22 @@ def build_core_metric_rows(summary: Dict[str, Any], currency: str = "USD") -> Li
         rows.append((name, md_s, tex_s))
 
     rows.append((
-        "Blind Pool (Total / In-Scope / Pass)",
+        "Alerted In-Scope Subset (Submitted / Completed / Pass)",
         f"{fmt_int(c.get('total'))} / {fmt_int(c.get('in_scope'))} / {fmt_int(c.get('pass'))}",
         f"{fmt_int(c.get('total'), '---')} / {fmt_int(c.get('in_scope'), '---')} / {fmt_int(c.get('pass'), '---')}",
     ))
-    add("1. KR-ZW Rebuild Zero-Warning Rate", m1.get("rate_pct"), 2, "%")
+    add("1. KR-ZW Rebuild Zero-Warning Rate (Alerted Subset)", m1.get("rate_pct"), 2, "%")
     add("2a. DF-Pass Weighted Score (Mean)", m2.get("weighted_score_mean"), 3)
     add("2b. DF-Pass Exact Pass@1 Rate", m2.get("exact_pass_rate_pct"), 2, "%")
     add("3a. Silent-Failure Rate (SFR, lower is better)", m3.get("sfr_pct"), 2, "%")
-    add("3b. Protected-Face 3-Item Zero-Drift (UDP)", m3.get("udp_zero_drift_rate_pct"), 2, "%")
+    add("3b. Protected-Face 3-Item Zero-Drift (UDP, Completed)", m3.get("udp_zero_drift_rate_pct"), 2, "%")
     add("4a. Parametric Edit Robustness PER-Rebuild (±10%)", m4.get("rebuild_rate_pct"), 2, "%")
     add("4b. Parametric Edit Robustness PER-Geometry (±10%)", m4.get("geometry_rate_pct"), 2, "%")
     add("5a. DFM Alerts Cut (Mean / Part)", m5.get("alerts_cut_mean"), 2)
     add("5b. Set Cover Setups Cut (Total)", m5.get("setups_cut_total"), 0)
-    add("5c. EDM Elimination Rate", m5.get("edm_elimination_rate_pct"), 2, "%")
-    add("5d. CADQuote Pro Cost Reduction (In-Scope Mean)", m5.get("cost_reduction_in_scope_mean_pct"), 2, "%")
-    add("5e. CADQuote Pro Cost Reduction (In-Scope Median)", m5.get("cost_reduction_in_scope_median_pct"), 2, "%")
+    add("5c. EDM Elimination Rate (Completed Alerted Parts)", m5.get("edm_elimination_rate_pct"), 2, "%")
+    add("5d. CADQuote Pro Cost Reduction (Completed Mean)", m5.get("cost_reduction_in_scope_mean_pct"), 2, "%")
+    add("5e. CADQuote Pro Cost Reduction (Completed Median)", m5.get("cost_reduction_in_scope_median_pct"), 2, "%")
     add("5f. CADQuote Pro Cost Reduction (Pass-Only Mean)", m5.get("cost_reduction_pass_mean_pct"), 2, "%")
     add("6a. Global Volumetric IoU (Mean)", m6.get("volumetric_iou_mean"), 4)
     add("6b. Chamfer Distance CD (Mean)", m6.get("chamfer_distance_mean"), 4)

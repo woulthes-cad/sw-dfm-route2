@@ -131,10 +131,10 @@ Three wild parts triggered deterministic protection rollbacks during `v1.1` exec
 
 ### 1. Stratified Offline Verification (No SolidWorks, No API Key Required)
 ```bash
-# Tier 1 — Cross-platform evaluation toolkit & dashboard (no Windows required)
+# Tier 1 — Cross-platform evaluation toolkit & HTML dashboard (no Windows required)
 pip install -r requirements.txt
 pytest eval_toolkit/tests -q        # 6 passed (6+1 metrics, 300 DPI figures, v1.1 non-empty hard assertions)
-node dashboard/verify_dashboard.mjs # 7/7 checks (requires Node.js + local Edge/Chrome)
+node dashboard/verify_dashboard.mjs # 7/7 checks (Windows browser paths only)
 
 # Tier 2 — Windows offline logic unit tests (requires pywin32)
 # 79 passed, 1 skipped without external CADQuote Pro engine; 80 passed when configured

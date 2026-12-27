@@ -131,10 +131,10 @@ flowchart LR
 
 ### 1. 分层离线验证（无需 SolidWorks、无需 API Key）
 ```bash
-# 第一层：跨平台指标/出图/看板验证（不依赖 Windows / SolidWorks）
+# 第一层：跨平台指标/出图/单文件看板验证（不依赖 Windows / SolidWorks）
 pip install -r requirements.txt
 pytest eval_toolkit/tests -q        # 6 passed（6+1 指标、300 DPI 出图、v1.1 非空硬断言）
-node dashboard/verify_dashboard.mjs # 7/7 项通过（需 Node.js + 本地 Edge/Chrome）
+node dashboard/verify_dashboard.mjs # 7/7 项通过（脚本当前仅搜索 Windows 浏览器路径）
 
 # 第二层：Windows 离线逻辑单测（需 pywin32）
 # 未配置外部 CADQuote Pro 引擎时：79 passed, 1 skipped；配置后：80 passed

@@ -21,11 +21,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -91,7 +94,35 @@ def classify_license(lic: str, include_copyleft: bool, include_unknown: bool) ->
     return "FETCH" if include_unknown else "SKIP_UNKNOWN_LIC"
 
 
+def _validate_https_host(url: str) -> None:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme.lower() != "https" or not parsed.netloc or not parsed.hostname:
+        raise ValueError(f"Only https:// URLs are allowed (got {url!r})")
+    host = parsed.hostname.lower()
+    if host in {"localhost", "127.0.0.1", "::1"}:
+        raise ValueError(f"Refusing loopback redirect/target host: {host!r}")
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+            raise ValueError(f"Refusing non-public IP target: {host!r}")
+    except ValueError as exc:
+        if "Refusing non-public" in str(exc):
+            raise
+        # hostname (not an IP literal): allowed if https
+        pass
+
+
+class _SafeHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _validate_https_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_SAFE_OPENER = urllib.request.build_opener(_SafeHttpsRedirectHandler)
+
+
 def download_atomic(url: str, dest: Path, expected_sha: str, timeout: int, max_bytes: int) -> None:
+    _validate_https_host(url)
     dest.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=".dl_", suffix=".part", dir=str(dest.parent))
     tmp_path = Path(tmp_name)
@@ -99,7 +130,7 @@ def download_atomic(url: str, dest: Path, expected_sha: str, timeout: int, max_b
         h = hashlib.sha256()
         total = 0
         req = urllib.request.Request(url, headers={"User-Agent": "sw-cad-agent-fetcher/1.1"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp, os.fdopen(fd, "wb") as out_f:
+        with _SAFE_OPENER.open(req, timeout=timeout) as resp, os.fdopen(fd, "wb") as out_f:
             fd = -1  # ownership transferred to out_f
             while True:
                 chunk = resp.read(65536)
