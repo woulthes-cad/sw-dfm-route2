@@ -57,7 +57,7 @@
         "ALLOW_CORNER_RELIEF": 8
       },
       "pipeline_status": "failed",
-      "pipeline_error": "pipe_rc=1:     checks[key] = capture_opaque_shot(model, app, folder / (key + \".png\"), preset) |   File \"<WORKSPACE_ROOT>", line 529, in capture_opaque_shot |     raise RuntimeError( | RuntimeError: Render pixel gate failed: shaded=0.018, green_tint=0.00, blue=0, bg_gray=235.0",
+      "pipeline_error": "pipe_rc=1:     checks[key] = capture_opaque_shot(model, app, folder / (key + \".png\"), preset) |   File \"<WORKSPACE_ROOT>\", line 529, in capture_opaque_shot |     raise RuntimeError( | RuntimeError: Render pixel gate failed: shaded=0.018, green_tint=0.00, blue=0, bg_gray=235.0",
       "pipeline_sec": 157.3,
       "alerts_before": 8,
       "alerts_after": null,
@@ -520,7 +520,7 @@
         "KEEP_PROTECTED": 1
       },
       "pipeline_status": "failed",
-      "pipeline_error": "pipe_rc=1:     configure_opaque_view(model, app) |   File \"<WORKSPACE_ROOT>", line 452, in configure_opaque_view |     raise RuntimeError(\"Render material removal failed on disposable document\") | RuntimeError: Render material removal failed on disposable document",
+      "pipeline_error": "pipe_rc=1:     configure_opaque_view(model, app) |   File \"<WORKSPACE_ROOT>\", line 452, in configure_opaque_view |     raise RuntimeError(\"Render material removal failed on disposable document\") | RuntimeError: Render material removal failed on disposable document",
       "pipeline_sec": 262.45,
       "alerts_before": 10,
       "alerts_after": null,
@@ -1121,7 +1121,7 @@
         "ALLOW_SUPPRESS": 1
       },
       "pipeline_status": "failed",
-      "pipeline_error": "pipe_rc=1:     checks[key] = capture_opaque_shot(model, app, folder / (key + \".png\"), preset) |   File \"<WORKSPACE_ROOT>", line 529, in capture_opaque_shot |     raise RuntimeError( | RuntimeError: Render pixel gate failed: shaded=0.044, green_tint=0.00, blue=0, bg_gray=235.0",
+      "pipeline_error": "pipe_rc=1:     checks[key] = capture_opaque_shot(model, app, folder / (key + \".png\"), preset) |   File \"<WORKSPACE_ROOT>\", line 529, in capture_opaque_shot |     raise RuntimeError( | RuntimeError: Render pixel gate failed: shaded=0.044, green_tint=0.00, blue=0, bg_gray=235.0",
       "pipeline_sec": 85.98,
       "alerts_before": 1,
       "alerts_after": null,
@@ -1272,7 +1272,7 @@
         "ALLOW_CORNER_RELIEF": 1
       },
       "pipeline_status": "failed",
-      "pipeline_error": "pipe_rc=1:     configure_opaque_view(model, app) |   File \"<WORKSPACE_ROOT>", line 452, in configure_opaque_view |     raise RuntimeError(\"Render material removal failed on disposable document\") | RuntimeError: Render material removal failed on disposable document",
+      "pipeline_error": "pipe_rc=1:     configure_opaque_view(model, app) |   File \"<WORKSPACE_ROOT>\", line 452, in configure_opaque_view |     raise RuntimeError(\"Render material removal failed on disposable document\") | RuntimeError: Render material removal failed on disposable document",
       "pipeline_sec": 77.83,
       "alerts_before": 8,
       "alerts_after": null,

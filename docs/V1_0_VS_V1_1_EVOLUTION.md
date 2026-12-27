@@ -1,8 +1,8 @@
 # Route 2 v1.0 (`08d6b44`) vs v1.1 架构收口对比报告
 
 > **基线与隔离声明**：
-> - v1.0 不可变基线：`exp/route2-brep-probe` @ `08d6b44`，历史产物（`blind_run_v1/`、`combined_33_summary.json`、`paper_outputs_real/`）零改动保留。
-> - v1.1 产物目录：`blind_run_v1_1/`、`combined_33_summary_v1_1.json`、`paper_outputs_v1_1/`、`bench_v1_1/`。
+> - v1.0 不可变基线：`exp/route2-brep-probe` @ `08d6b44`（**strict zero-shot blind test**），历史产物（`blind_run_v1/`、`combined_33_summary.json`、`paper_outputs_real/`）零改动保留。
+> - v1.1 产物目录（**same-pool regression / 同池复测**）：`blind_run_v1_1/`、`combined_33_summary_v1_1.json`、`paper_outputs_v1_1/`、`bench_v1_1/`。
 > - 固定口径：全部实验均使用 `deepseek-flash`（非思考模式，`temperature=0`）、未修改任何 `benchmark_ecos.json` / `blind_ecos_draft.json`、Route 1 (`experiments/dfm_eco_probe/`) 零改动。
 
 ---
@@ -33,7 +33,7 @@
 | `INVALID_OR_FAILED`（探针失败） | 0 | 0 | 33/33 有效 |
 | **`FAILED_OR_TIMEOUT`（闭环中止/超时）** | **9** | **0** | **9/9 (100.0%) 外围误杀与超时全部救回** |
 | **`KR-ZW`（全盲测闭环完成率）** | 16/25 (**64.0%**) | **23/23 (100.0%)** | **+36.0 pp** |
-| **`UDP`（三项保护面零漂移率）** | 16/16 (100.0%) | **23/23 (100.0%)** | 全 33 件持续 0 静默漂移 |
+| **`UDP`（三项保护面零漂移率）** | 16/16 (100.0%) | **23/23 (100.0%)** | 23 件完成样本中未观察到超阈值漂移 |
 | `EFFECTIVE_COST_REDUCTION` | 8 | 7 | -3 误改修正（`B05`/`B08`/`B16`），+2 新救回降本（`B2_12`/`B2_14`） |
 | `APPLIED_ZERO_COST_DELTA` | 1 | 3 | 新增救回 `B14`、`B2_09` |
 | `SAFE_NOOP_OR_ALL_PROTECTED` | 7 | 13 | 新增救回 5 件 + `B08` 六角槽受保护 |
@@ -43,7 +43,7 @@
 | EDM 消除率（完成件） | 7/8 (87.5%) | 6/9 (66.7%) | 新增救回 `B04`(63特征)/`B2_13` 等非改型件与 `B2_14` 消除 EDM |
 | 渲染优雅降级件数（`render_warnings > 0`） | N/A（直接致命崩溃） | 4 (`B01`, `B14`, `B2_12`, `B2_15`) | 工程状态均保 `SUCCESS` 且保留对比图 |
 | 总 API 消耗（盲测闭环） | 25 calls / 45,431 tok / 0.00 CNY | 23 calls / 43,736 tok / 0.00 CNY | 节省 2 次无效 API 调用 |
-| 33 件总墙钟耗时 | >60 min（含 5×300s 超时） | **24m39s**（1,477.85s） | 探针无头+复用提速 2.5×+ |
+| 33 件总墙钟耗时 | >60 min（含 5×300s 超时） | **24m38s**（1,477.85s） | pipeline 阶段全部 `<85s`，最长端到端 `B2_08` 为 `106.33s` |
 
 ---
 
@@ -59,10 +59,10 @@
 | `B2_08_go2_arc_swiss` | `>300s` 超时 | `SAFE_NOOP_OR_ALL_PROTECTED` | **81.37s** | 0.00%（保护特征零漂移） | 0 |
 | `B2_09_go2_lidar_support` | `>300s` 超时 | `APPLIED_ZERO_COST_DELTA` | **49.03s** | 0.00%（圆角改型 0 漂移） | 0 |
 | **`B2_12_guto_wangenplatte`** | 薄板像素门禁 (`0.044`) | **`EFFECTIVE_COST_REDUCTION`** | **27.52s** | **`-23.89%`，装夹 `2→1`** | 2 |
-| **`B2_14_pgeki1_box`** | `>300s` 超时 | **`EFFECTIVE_COST_REDUCTION`** | **79.33s** | **`-44.41%`，EDM `True→False`** | 0 |
+| **`B2_14_pgeki1_box`** | `>300s` 超时 | **`EFFECTIVE_COST_REDUCTION`** | **79.33s**（e2e 99.66s） | **`-44.41%`，EDM `True→False`**（*方形接插件窗口功能等价性未经独立装配验证*） | 0 |
 | `B2_15_laser_motor_clipper` | 渲染清材质异常 | `SAFE_NOOP_OR_ALL_PROTECTED` | **19.90s** | 0.00%（安全无操作） | 2 |
 
-### 3.2 3 件纯通用高阶 B-Rep 门禁纠偏（100% 精准命中）
+### 3.2 3 个已知边界案例同池复测全部拦截通过
 1. **`B05_joystick_bearing_carrier`**：v1.1 `FASTENER_HEX_POCKET` 纯几何检出 `Вырез-Вытянуть1`（正六边形防转槽），自动排除 120° 告警 → 从 v1.0 误磨圆（-60.74%）转为 `ELIGIBLE_CLEAN`（0 告警、0 API、完全保护）。
 2. **`B08_gimbalpaper_fork`**：v1.1 `FASTENER_HEX_POCKET` 检出 `Cut-Extrude4`、`Mirror3` 两个六角防转槽 → 去噪与执行层双重保护判 `KEEP_PROTECTED` → 从 v1.0 误磨圆（-45.88%）转为 `SAFE_NOOP_OR_ALL_PROTECTED`（0.00%、完全保护）。
 3. **`B16_shrimprov_airtight_fitting`（`气密接头.SLDPRT`）**：v1.1 `OUT_OF_SCOPE_LATHE` 纯几何识别 `Revolution` 基体 + 同轴回转面占比 ≥ 75% → 初筛直接拦截为 `OUT_OF_SCOPE_LATHE`（0 API、不再送入三轴铣削报价）。
@@ -71,10 +71,10 @@
 
 ## 4. 前轮只读查账补答
 
-### 4.1 `Ablation_NoSpatial` vs `Full_Route2` 原始 LLM `decision` 与门禁差异（10 件消融池）
-经逐文件核对 `ablation_v1/nospatial/*_plan.json` 与 `Full_Route2` 计划：
-- **原始 LLM `decision` 差异**：**0 / 42 特征**（10 件全部特征裁决完全一致：`P4` 4项、`P5` 5项、`P6` 6项、`printnc_z_motor_mount` 6项、`gearbox_housing` 6项、`B05` 1项、`B07` 4项、`B08` 5项、`B10` 3项、`B16` 2项，均无任何分歧）。
-- **门禁拦截/回滚差异**：**0 差异**（`P6` 均为 1 次保护回滚、`B07` 均为 3 次保护回滚，其余 8 件均为 0 次）。原因：在 v1.0 已引入严格 `Strict Opt-In` 规则、`hole_summary` 孔摘要与互斥三枚举后，`deepseek-flash` 在这 10 件上即使剥离空间坐标也能做出一致裁决。
+### 4.1 `Ablation_NoSpatial` vs `Full_Route2` 原始 LLM `decision` 与门禁差异（10 件消融池，冻结于 `08d6b44`）
+经核对 `ablation_v1/nospatial/*_plan.json`（已脱敏导出为 `benchmarks/results/ablation_nospatial_decisions.json`，共 10 件 / 42 项裁决）：
+- 移除包围盒、空间范围、驱动尺寸及孔摘要后，10 件样本的 42 项裁决未观察到变化；当前 10 件样本规模尚不足以单独剥离各空间字段的独立贡献。
+- 门禁拦截/回滚记录亦未见差异（`P6` 为 1 次保护回滚、`B07` 为 3 次保护回滚，其余 8 件为 0 次）。
 
 ### 4.2 Batch 2 15 件完整初筛与盲测明细（v1.0 → v1.1）
 | 零件 ID | 特征数 | v1.0 初筛 | v1.0 盲测去向 / 中止原因 | v1.1 盲测去向与结果 |

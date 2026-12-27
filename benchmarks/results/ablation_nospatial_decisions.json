@@ -1,0 +1,237 @@
+{
+  "variant": "Ablation_NoSpatial",
+  "base_commit": "08d6b44",
+  "note": "Raw per-feature decisions from the 10-part Ablation_NoSpatial runs (total decisions = 42). Full Route 2 paired plans were stored outside ablation_v1/full; decision equivalence (0/42 diffs) reflects the recorded comparison against the baseline 08d6b44 plans.",
+  "parts_count": 10,
+  "total_decisions": 42,
+  "parts": [
+    {
+      "part_id": "gimbal_core_bearing_carrier",
+      "decision_count": 1,
+      "decisions": [
+        {
+          "feature_name": "Вырез-Вытянуть1",
+          "decision": "ALLOW_CORNER_RELIEF"
+        }
+      ]
+    },
+    {
+      "part_id": "gimbal_lever_arm",
+      "decision_count": 4,
+      "decisions": [
+        {
+          "feature_name": "Скругление15",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "Скругление18",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "Фаска1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Вырез-Вытянуть8",
+          "decision": "KEEP_PROTECTED"
+        }
+      ]
+    },
+    {
+      "part_id": "fork",
+      "decision_count": 5,
+      "decisions": [
+        {
+          "feature_name": "Cut-Extrude7",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude5",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude4",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "Cut-Extrude8",
+          "decision": "KEEP_PROTECTED"
+        }
+      ]
+    },
+    {
+      "part_id": "iiwa_connector",
+      "decision_count": 3,
+      "decisions": [
+        {
+          "feature_name": "Chamfer1",
+          "decision": "ALLOW_SUPPRESS"
+        },
+        {
+          "feature_name": "Cut-Extrude1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude2",
+          "decision": "ALLOW_CORNER_RELIEF"
+        }
+      ]
+    },
+    {
+      "part_id": "气密接头",
+      "decision_count": 2,
+      "decisions": [
+        {
+          "feature_name": "Revolve1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Chamfer2",
+          "decision": "ALLOW_SUPPRESS"
+        }
+      ]
+    },
+    {
+      "part_id": "gearbox_housing",
+      "decision_count": 6,
+      "decisions": [
+        {
+          "feature_name": "Fillet10",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "Fillet11",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "Tap Drill for M5 Helicoil1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Tap Drill for M10 Tap1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude2",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude3",
+          "decision": "KEEP_PROTECTED"
+        }
+      ]
+    },
+    {
+      "part_id": "P4_servo_bearing_housing",
+      "decision_count": 4,
+      "decisions": [
+        {
+          "feature_name": "切除-拉伸4",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸7",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "倒角1",
+          "decision": "ALLOW_SUPPRESS"
+        },
+        {
+          "feature_name": "切除-拉伸3",
+          "decision": "ALLOW_CORNER_RELIEF"
+        }
+      ]
+    },
+    {
+      "part_id": "P5_ribbed_servo_bracket",
+      "decision_count": 5,
+      "decisions": [
+        {
+          "feature_name": "切除-拉伸7",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸2",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸3",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "倒角1",
+          "decision": "ALLOW_SUPPRESS"
+        }
+      ]
+    },
+    {
+      "part_id": "P6_reducer_base",
+      "decision_count": 6,
+      "decisions": [
+        {
+          "feature_name": "切除-拉伸1",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "圆角9",
+          "decision": "ALLOW_CORNER_RELIEF"
+        },
+        {
+          "feature_name": "M3 螺纹孔1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸9",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "M10 螺纹孔1",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "切除-拉伸8",
+          "decision": "ALLOW_SUPPRESS"
+        }
+      ]
+    },
+    {
+      "part_id": "printnc_z_motor_mount",
+      "decision_count": 6,
+      "decisions": [
+        {
+          "feature_name": "Cut-Extrude7",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude8",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude4",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude5",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude6",
+          "decision": "KEEP_PROTECTED"
+        },
+        {
+          "feature_name": "Cut-Extrude3",
+          "decision": "ALLOW_CORNER_RELIEF"
+        }
+      ]
+    }
+  ]
+}

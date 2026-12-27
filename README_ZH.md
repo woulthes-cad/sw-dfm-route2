@@ -56,29 +56,29 @@ flowchart LR
 
 > **样本池口径披露**：33 件外部开源原生 `.SLDPRT` 横跨 **14 个全新开源仓库** + `bhowiebkr/PrintNC_Solidworks` 仓库内 **4 个未见新件**（与开发基准零零件重叠），原生特征树覆盖**俄/英/中**三种语言，全程零硬编码。
 
-| 核心指标 | `v1.0 (08d6b44)` 严格零样本 | `v1.1 (b5992cf)` 通用门禁收口 | 变化说明 |
+| 核心指标 | `v1.0 (08d6b44)` 严格零样本盲测 | `v1.1 (b5992cf)` 同池复测（Same-Pool Regression） | 变化说明 |
 |---|---:|---:|---|
 | 外部盲测入池总数 | 33 | 33 | 样本与冻结中立 ECO 完全一致 |
 | 初筛漏斗（`告警 / 干净 / 多实体 / 车削`） | `25 / 6 / 2 / 0` | `23 / 7 / 2 / 1` | `B05` 六角槽转干净；`B16` 拦截为 `OUT_OF_SCOPE_LATHE` |
 | 外围误杀与超时（`FAILED_OR_TIMEOUT`） | **9** | **0** | **9/9 (100.0%) 全部救回**（渲染解耦 + 无头探针复用） |
 | `KR-ZW`（全盲测闭环完成率） | `16/25`（**64.0%**） | **`23/23`（100.0%）** | **+36.0 pp** |
-| `UDP`（三项保护面零漂移率） | `16/16`（100.0%） | **`23/23`（100.0%）** | 全 33 件持续 **0 静默漂移** |
+| `UDP`（三项保护面零漂移率） | `16/16`（100.0%） | **`23/23`（100.0%）** | 23 件完成样本中三项保护指标均未观察到超阈值漂移 |
 | 有效降本件数（`>0%`） | 8 | 7 | `-3` 误改纠偏（`B05/B08/B16`），`+2` 新救回（`B2_12/B2_14`） |
 | 有效降本件均值 / 中位数 | `50.47%` / `54.52%` | **`48.76%` / `54.37%`** | 剔除 3 件虚高误改后仍保持 ~48.8% 真实降本 |
 | 全部完成件均值 / 中位数 | `25.24%` / `12.05%` | **`14.84%` / `0.00%`** | 9 件救回件以安全保护/无操作件为主，分母由 `16→23` |
 | 装夹减少件数 / EDM 消除率（完成件） | `2` / `7/8` (87.5%) | `2`（`B10`, `B2_12`）/ `6/9` (66.7%) | `B2_12` 新救回 `2→1` 装夹，`B2_14` 新救回消 EDM |
-| 33 件全流程墙钟耗时 | `>60 min`（含 5×`>300s` 超时） | **`24m39s`**（全部单件 `<85s`） | 提速 `2.5×+`；63 特征重件 `B04` 仅耗时 `64.17s` |
+| 33 件全流程墙钟耗时 | `>60 min`（含 5×`>300s` 超时） | **`24m38s`**（`1,477.85s`） | pipeline 阶段全部 `<85s`；含探针+去噪最长端到端 `B2_08` 为 **`106.33s`**；63 特征 `B04` pipeline `64.17s` / e2e `92.44s` |
 
 *5 件开发基准零回退验证（`v1.1` vs `v1.0`）*：**5/5 `SUCCESS`**，逐件 **0.00% 偏差**（`P6 -58.83%`、`P5 -58.21%`、`P4 -59.28%`、`printnc_z_motor_mount -49.60%`、`gearbox_housing -3.98%`），0 漂移、0 渲染告警。
 
-### 2. 10 件真机消融矩阵
+### 2. 10 件真机消融矩阵（冻结于 `v1.0 / 08d6b44`）
 
 固定 10 件消融池（5 件开发基准 + 5 件 Batch 1 盲测件），SolidWorks 2026 实机运行：
 
 | 消融组 | KR-ZW（内核重建） | UDP（保护面零漂移） | SFR（静默破坏率 ↓） | 均值降幅 | 装夹净减 | EDM 消除 | 核心结论 |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **`Full Route 2`** | 100.0% (10/10) | **100.0% (10/10)** | **0.0% (0/10)** | 46.96% | 5 | 8/8 (100%) | 零漂移保护与降本兼得 |
-| `Ablation_NoSpatial` | 100.0% (10/10) | 100.0% (10/10) | 0.0% (0/10) | 46.96% | 5 | 8/8 (100%) | 在这 10 件上与完整版原始决策 `0/42` 差异（严格 Strict Opt-In + `hole_summary` + 三态枚举已充分收敛语义） |
+| `Ablation_NoSpatial` | 100.0% (10/10) | 100.0% (10/10) | 0.0% (0/10) | 46.96% | 5 | 8/8 (100%) | 移除包围盒、空间范围、驱动尺寸及孔摘要后，10 件样本的 42 项裁决未观察到变化（见 [`ablation_nospatial_decisions.json`](benchmarks/results/ablation_nospatial_decisions.json)）；当前 10 件样本规模尚不足以单独剥离各空间字段的独立贡献 |
 | **`Ablation_NoGates`** | 100.0% (10/10) | **80.0% (8/10)** | **20.0% (2/10)** | 46.97% | 5 | 8/8 (100%) | **内核重建 10/10 绿灯但暴露 2/10 真实静默破坏**：`P6`（`M3 螺纹孔1` 面数 `3→5`）与 `B07`（`Вырез-Вытянуть8` 面数 `5→3`、面积 `-53.3%`） |
 
 ### 3. 真实门禁拦截实战记录（`v1.1` 盲测池）
@@ -111,7 +111,7 @@ flowchart LR
 | **2. `P6_reducer_base`** | `-58.83%` · 内腔圆角 `R1→R8` + 装夹 `4→3`；精确拦截并回滚 `M3` 螺纹孔漂移 | ![P6](assets/cases/case_02_P6_reducer_base.png) |
 | **3. `printnc_z_motor_mount`** | `-49.60%` · 内部方腔竖向尖角补加圆角（EDM 消除），电机轴孔零漂移 | ![PrintNC Z Mount](assets/cases/case_03_printnc_z_motor_mount.png) |
 | **4. `B2_04_printnc_nema23_mount`** | `-54.37%` · 盲测标杆件（EDM 消除），0 漂移 | ![B2_04](assets/cases/case_04_B2_04_nema23_mount.png) |
-| **5. `B1_10_iiwa_connector`** | `-58.80%` · 盲测装夹减少（`3→2`）+ EDM 消除，0 漂移 | ![B1_10](assets/cases/case_05_B1_10_iiwa_connector.png) |
+| **5. `B10_gimbalpaper_iiwa_connector`** | `-58.80%` · 盲测装夹减少（`3→2`）+ EDM 消除，0 漂移 | ![B10](assets/cases/case_05_B1_10_iiwa_connector.png) |
 | **6. `B08_gimbalpaper_fork`（`v1.1` 门禁）** | `FASTENER_HEX_POCKET` 精准检出 `Cut-Extrude4`、`Mirror3` 六角防转槽 → **100% 保护** | ![B08](assets/cases/case_06_B08_hex_pocket_guard.png) |
 | **7. `B2_12_guto_wangenplatte`（`v1.1` 救回）** | `-23.89%` · 渲染解耦救回薄板件（装夹 `2→1`，`engineering_status=SUCCESS`） | ![B2_12](assets/cases/case_07_B2_12_thin_plate_rescued.png) |
 
@@ -121,19 +121,24 @@ flowchart LR
 
 - **由 `v1.0` 盲测驱动补齐的两类高阶拓扑盲区**：`v1.0` 盲测中曾暴露 120° 六角螺母防转槽误磨圆（`B05`、`B08`）及车削气密接头误入三轴铣削报价（`B16`）。`v1.1` 已通过纯几何门禁（`FASTENER_HEX_POCKET` 与 `OUT_OF_SCOPE_LATHE`）彻底解决，全程零零件名特判。
 - **当前固有边界**：
-  1. 缺乏同轴/六角拓扑特征的非标功能窗口（如 `B2_14` 方形接插件安装窗）仍依赖 ECO 文本清晰声明功能语义，以区别于普通减重腔。
-  2. 实机 CAD 改型依赖本地 Windows + SolidWorks 2026 COM 环境（`pywin32`）；全部 86 项离线单测、指标评估、300 DPI 出图及离线看板均可在无 SolidWorks 环境下独立运行。
+  1. 缺乏同轴/六角拓扑特征的非标功能窗口（如 `B2_14` 方形接插件安装窗，其功能等价性未经独立装配验证）仍依赖 ECO 文本清晰声明功能语义，以区别于普通减重腔。
+  2. **三层复现环境拆分**：（a）指标复算、300 DPI 出图及单文件离线看板可跨平台运行（不依赖 Windows / SolidWorks）；（b）Windows 离线逻辑单测（`src/route2/tests`）依赖 `pywin32`（未配外部 `CADQuote Pro` 时为 `79 passed, 1 skipped`，配置后 `80 passed`）；（c）完整实机改型依赖本地 Windows + SolidWorks 2026 COM。
   3. 本仓库不二次分发任何第三方 `.SLDPRT` 原件，所有外部基准均通过 `benchmarks/manifests/` 提供的原始 URL + SHA-256 复现（详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)）。
 
 ---
 
 ## 快速复现
 
-### 1. 运行全部 86 项离线单测（无需 SolidWorks、无需 API Key）
+### 1. 分层离线验证（无需 SolidWorks、无需 API Key）
 ```bash
+# 第一层：跨平台指标/出图/看板验证（不依赖 Windows / SolidWorks）
 pip install -r requirements.txt
-pytest src/route2/tests -q          # 80 passed（B-Rep 几何算法、AST 零硬编码审计、v1.1 门禁）
 pytest eval_toolkit/tests -q        # 6 passed（6+1 指标、300 DPI 出图、v1.1 非空硬断言）
+node dashboard/verify_dashboard.mjs # 7/7 项通过（需 Node.js + 本地 Edge/Chrome）
+
+# 第二层：Windows 离线逻辑单测（需 pywin32）
+# 未配置外部 CADQuote Pro 引擎时：79 passed, 1 skipped；配置后：80 passed
+pytest src/route2/tests -q
 ```
 
 ### 2. 离线重绘 `v1.1` 300 DPI 论文图与 LaTeX 表格

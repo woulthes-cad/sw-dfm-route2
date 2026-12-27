@@ -56,29 +56,29 @@ All metrics below are generated directly from [`benchmarks/results/v1_1_b5992cf.
 
 > **Pool Disclosure**: 33 unseen native `.SLDPRT` parts spanning **14 independent open-source repositories** plus **4 unseen new parts** from `bhowiebkr/PrintNC_Solidworks` (same repo as one development part, zero overlap in part files). Feature trees span **English, Chinese, and Russian** native SolidWorks names with zero code hardcoding.
 
-| Metric | `v1.0 (08d6b44)` Strict Zero-Shot | `v1.1 (b5992cf)` General Guards | Delta / Explanation |
+| Metric | `v1.0 (08d6b44)` Strict Zero-Shot Blind Test | `v1.1 (b5992cf)` Same-Pool Regression | Delta / Explanation |
 |---|---:|---:|---|
 | Pooled Wild Parts | 33 | 33 | Identical pool & frozen neutral ECOs |
 | Triage Funnel (`Alert / Clean / Multibody / Lathe`) | `25 / 6 / 2 / 0` | `23 / 7 / 2 / 1` | `B05` hex pocket → Clean; `B16` → `OUT_OF_SCOPE_LATHE` |
 | Peripheral Failures / Timeouts (`FAILED_OR_TIMEOUT`) | **9** | **0** | **9/9 (100.0%) rescued** via render decoupling & headless probe reuse |
 | `KR-ZW` (All Blind-Tested Completion) | `16/25` (**64.0%**) | **`23/23` (100.0%)** | **+36.0 pp** |
-| `UDP` (3-Metric Protected Zero-Drift) | `16/16` (100.0%) | **`23/23` (100.0%)** | **0 silent drifts** across all 33 parts |
+| `UDP` (3-Metric Protected Zero-Drift) | `16/16` (100.0%) | **`23/23` (100.0%)** | **0 above-threshold drifts** observed across 23 completed parts |
 | Effective Cost Reduction Parts (`>0%`) | 8 | 7 | `-3` overreach fixed (`B05/B08/B16`), `+2` rescued (`B2_12/B2_14`) |
 | Cost Reduction — Effective Parts (Mean / Median) | `50.47%` / `54.52%` | **`48.76%` / `54.37%`** | True milling savings after removing non-milling/hex overreach |
 | Cost Reduction — All Completed (Mean / Median) | `25.24%` / `12.05%` | **`14.84%` / `0.00%`** | Denominator expanded `16 → 23` as 7 safe-noop/protected parts were rescued |
 | Setups Reduced / EDM Eliminated (Completed) | `2` / `7/8` (87.5%) | `2` (`B10`, `B2_12`) / `6/9` (66.7%) | `B2_12` rescued (`2→1` setups), `B2_14` rescued (`EDM→False`) |
-| Total 33-Part Wall-Clock Runtime | `>60 min` (5× `>300s` timeouts) | **`24m39s`** (all parts `<85s`) | `2.5×+` speedup; 63-feature `B04` completed in `64.17s` |
+| Total 33-Part Wall-Clock Runtime | `>60 min` (5× `>300s` timeouts) | **`24m38s`** (`1,477.85s`) | Pipeline stage `<85s` for all 23 parts; max end-to-end (incl. probe+denoise) **`106.33s`** (`B2_08`); 63-feature `B04` pipeline `64.17s` / e2e `92.44s` |
 
 *5-Part Development Benchmark Zero-Regression Check (`v1.1` vs `v1.0`)*: **5/5 `SUCCESS`**, **0.00% delta** on every part (`P6 -58.83%`, `P5 -58.21%`, `P4 -59.28%`, `printnc_z_motor_mount -49.60%`, `gearbox_housing -3.98%`), 0 drift, 0 render warnings.
 
-### 2. 10-Part Real-Machine Ablation Matrix
+### 2. 10-Part Real-Machine Ablation Matrix (Frozen on `v1.0 / 08d6b44`)
 
 Fixed 10-part pool (5 development benchmarks + 5 Batch-1 blind parts), executed on live SolidWorks 2026 COM:
 
 | Variant | KR-ZW (Kernel Rebuild) | UDP (Protected Zero-Drift) | SFR (Silent Failure Rate ↓) | Mean Cost Cut | Setups Cut | EDM Eliminated | Key Finding |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **`Full Route 2`** | 100.0% (10/10) | **100.0% (10/10)** | **0.0% (0/10)** | 46.96% | 5 | 8/8 (100%) | Full geometric safety + cost reduction |
-| `Ablation_NoSpatial` | 100.0% (10/10) | 100.0% (10/10) | 0.0% (0/10) | 46.96% | 5 | 8/8 (100%) | `0/42` raw LLM decision diffs on this 10-part pool because strict opt-in + `hole_summary` + 3-way enum already resolved intent |
+| `Ablation_NoSpatial` | 100.0% (10/10) | 100.0% (10/10) | 0.0% (0/10) | 46.96% | 5 | 8/8 (100%) | After removing bounding box, spatial extents, driving dimensions, and hole summary fields, no decision changes were observed across the 42 decisions (see [`ablation_nospatial_decisions.json`](benchmarks/results/ablation_nospatial_decisions.json)); this 10-part sample size is insufficient to isolate the independent contribution of each spatial field |
 | **`Ablation_NoGates`** | 100.0% (10/10) | **80.0% (8/10)** | **20.0% (2/10)** | 46.97% | 5 | 8/8 (100%) | **Kernel rebuild passed 10/10, yet 2/10 silently corrupted protected features**: `P6` (`M3 螺纹孔1` faces `3→5`) & `B07` (`Вырез-Вытянуть8` faces `5→3`, area `-53.3%`) |
 
 ### 3. Real-Machine Protected-Drift Rollbacks (`v1.1` Blind Pool)
@@ -111,7 +111,7 @@ Three wild parts triggered deterministic protection rollbacks during `v1.1` exec
 | **2. `P6_reducer_base`** | `-58.83%` · Cavity fillet `R1→R8` + `4→3` setups; `M3` threaded hole drift caught & rolled back | ![P6](assets/cases/case_02_P6_reducer_base.png) |
 | **3. `printnc_z_motor_mount`** | `-49.60%` · Internal pocket vertical sharp edges filleted (`EDM True→False`), motor bore protected | ![PrintNC Z Mount](assets/cases/case_03_printnc_z_motor_mount.png) |
 | **4. `B2_04_printnc_nema23_mount`** | `-54.37%` · Unseen blind-pool benchmark (`EDM True→False`), 0 drift | ![B2_04](assets/cases/case_04_B2_04_nema23_mount.png) |
-| **5. `B1_10_iiwa_connector`** | `-58.80%` · Blind-pool setup reduction (`3→2`) + EDM elimination, 0 drift | ![B1_10](assets/cases/case_05_B1_10_iiwa_connector.png) |
+| **5. `B10_gimbalpaper_iiwa_connector`** | `-58.80%` · Blind-pool setup reduction (`3→2`) + EDM elimination, 0 drift | ![B10](assets/cases/case_05_B1_10_iiwa_connector.png) |
 | **6. `B08_gimbalpaper_fork` (`v1.1` Guard)** | `FASTENER_HEX_POCKET` detected `Cut-Extrude4` & `Mirror3` anti-rotation hex pockets → **100% protected** | ![B08](assets/cases/case_06_B08_hex_pocket_guard.png) |
 | **7. `B2_12_guto_wangenplatte` (`v1.1` Rescued)** | `-23.89%` · Thin plate rescued by render decoupling (`2→1` setups, `engineering_status=SUCCESS`) | ![B2_12](assets/cases/case_07_B2_12_thin_plate_rescued.png) |
 
@@ -121,19 +121,24 @@ Three wild parts triggered deterministic protection rollbacks during `v1.1` exec
 
 - **Geometric Guards Added from `v1.0` Blind Failure Modes**: `v1.0` blind testing exposed two real domain-boundary gaps — rounding 120° hex nut anti-rotation pockets (`B05`, `B08`) and routing a turned pneumatic fitting (`B16`) into 3-axis milling quoting. Both were solved purely geometrically in `v1.1` (`FASTENER_HEX_POCKET` and `OUT_OF_SCOPE_LATHE`) with zero part-name rules.
 - **Remaining Boundaries**:
-  1. Non-standard functional cutouts without coaxial/hexagonal topological signatures (e.g., rectangular connector windows such as `B2_14`) still rely on ECO semantic specification to distinguish functional windows from weight-relief pockets.
-  2. Live CAD execution requires Windows with a local SolidWorks 2026 installation via COM (`pywin32`); offline unit tests, metrics evaluation, figure generation, and the dashboard run cross-platform without SolidWorks.
+  1. Non-standard functional cutouts without coaxial/hexagonal topological signatures (e.g., rectangular connector windows such as `B2_14`, whose functional equivalence has not been independently assembly-verified) still rely on ECO semantic specification to distinguish functional windows from weight-relief pockets.
+  2. **Stratified Reproducibility**: (a) Evaluation metrics, 300 DPI plotting, and the HTML dashboard run cross-platform without Windows or SolidWorks; (b) Windows offline logic unit tests (`src/route2/tests`) require `pywin32` (`79 passed, 1 skipped` without external `CADQuote Pro`, `80 passed` with it); (c) live CAD execution requires Windows + SolidWorks 2026 COM.
   3. Third-party `.SLDPRT` files are not redistributed here; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and `benchmarks/manifests/` for SHA-256 verified upstream reproduction.
 
 ---
 
 ## Quick Reproduction
 
-### 1. Run All 86 Offline Unit Tests (No SolidWorks, No API Key Required)
+### 1. Stratified Offline Verification (No SolidWorks, No API Key Required)
 ```bash
+# Tier 1 — Cross-platform evaluation toolkit & dashboard (no Windows required)
 pip install -r requirements.txt
-pytest src/route2/tests -q          # 80 passed (B-Rep geometry, AST zero-hardcode audit, v1.1 guards)
 pytest eval_toolkit/tests -q        # 6 passed (6+1 metrics, 300 DPI figures, v1.1 non-empty hard assertions)
+node dashboard/verify_dashboard.mjs # 7/7 checks (requires Node.js + local Edge/Chrome)
+
+# Tier 2 — Windows offline logic unit tests (requires pywin32)
+# 79 passed, 1 skipped without external CADQuote Pro engine; 80 passed when configured
+pytest src/route2/tests -q
 ```
 
 ### 2. Regenerate `v1.1` 300 DPI Figures & LaTeX Tables Offline
