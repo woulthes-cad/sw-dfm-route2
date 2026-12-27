@@ -11,6 +11,7 @@
 [![Offline Tests](https://img.shields.io/badge/Offline%20Tests-86%20Passed-16A34A?style=flat-square)](#快速复现)
 [![Blind Pool](https://img.shields.io/badge/Blind%20Pool-33%20Wild%20Parts-2563EB?style=flat-square)](#1-33-件外部盲测演进v10-08d6b44-vs-v11-b5992cf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25676940.svg)](https://doi.org/10.5281/zenodo.25676940)
 
 </div>
 
@@ -173,7 +174,9 @@ python benchmarks/fetch_blind_pool.py --out-dir ./blind_pool_downloaded  # 如�
   title   = {sw-cad-agent (Route 2): Zero-Hardcode Neuro-Symbolic B-Rep DFM/ECO Redesign for Native SolidWorks},
   author  = {sw-cad-agent Contributors},
   year    = {2026},
-  version = {v1.1 (b5992cf)},
+  version = {v1.1.0 (b5992cf)},
+  doi     = {10.5281/zenodo.25676940},
+  url     = {https://doi.org/10.5281/zenodo.25676940},
   license = {MIT}
 }
 ```
