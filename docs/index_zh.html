@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAD-Safety-Bench · CAD 智能体物理安全门控</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:#f7f9fd;color:#475974;font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1160px,90%);margin:auto}
+nav,nav div,header,.grid,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{height:76px;border-bottom:1px solid #dce3f0;font-size:14px}
+nav div{gap:32px}
+a{text-decoration:none;color:inherit}
+a:hover{color:#155ae1}
+.brand{display:flex;align-items:center;gap:10px;color:#102144;font:bold 20px Arial;letter-spacing:-.6px}
+.brand svg{width:34px}
+.lang,.actions a,button{background:white;border:1px solid #cfdaeb;border-radius:9px;padding:7px 16px;font-family:inherit;line-height:1.6;cursor:pointer;color:#233e67}
+header{padding:42px 0 38px}
+header div{flex:1;min-width:0}
+small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.065em;color:#205fd4}
+header small:before{content:"";display:inline-block;width:25px;border-top:2px solid;vertical-align:middle;margin-right:12px}
+h1,h2,h3,b,strong{color:#102144;line-height:1.35}
+h1{font-size:clamp(38px,4.35vw,62px);letter-spacing:-.04em;margin:16px 0;line-height:1.21}
+em{font-style:normal;color:#185ee8}
+header p{max-width:27em;font-size:17px;margin:20px 0 28px}
+.actions{justify-content:flex-start;gap:12px}
+.actions a,button{font-size:15px;padding:11px 22px;font-weight:600}
+.actions a:first-child,button{background:#195ee4;color:white;border-color:transparent}
+.actions a:hover,button:hover,.lang:hover{box-shadow:0 4px 16px #235bcc24;border-color:#7aaaff}
+.part{width:49%;display:block}
+.grid,figure,aside{background:white;border:1px solid #dce5f2;border-radius:16px;box-shadow:0 6px 22px #244c9006}
+.grid{padding:26px 0;gap:0;align-items:stretch}
+article{flex:1;padding:0 2.5%;font-size:14px;overflow-wrap:anywhere}
+article+article{border-left:1px solid #dce5f2}
+strong{display:block;font:650 34px/1.3 "Segoe UI",sans-serif;letter-spacing:-1px;margin-bottom:5px}
+article:first-child strong{color:#165ee3}
+section{padding:50px 0;border-bottom:1px solid #dae2f0}
+h2{font-size:29px;margin:8px 0 20px}
+h3{margin:14px 0 6px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px 5%;align-items:start}
+figure{margin:0;padding:24px;grid-column:2;grid-row:1/3}
+figure svg{width:100%;margin:18px 0 10px;fill:#253957;font:16px "Segoe UI","Microsoft YaHei",sans-serif}
+figcaption,footer,.notes{font-size:14px}
+.notes{grid-column:1/-1}
+.notes p{margin:6px 0}
+ol{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;padding-left:24px}
+pre,code{font:14px/1.75 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:20px 24px;background:#122343;color:#daebff;border-radius:12px;white-space:pre-wrap}
+aside{padding:24px 30px;margin-top:32px}
+aside h2{font-size:21px;margin:0 0 10px}
+footer{padding:26px 0;color:#607492}
+@media(max-width:920px){
+nav div{gap:14px}
+header p{font-size:15px}
+#results{display:block}
+figure{margin:20px 0}
+main>.grid{display:grid;grid-template-columns:1fr 1fr;row-gap:20px}
+main> .grid article{padding:0 8%}
+article:nth-child(3){border:0}
+}
+@media(max-width:740px){
+nav div a:not(.lang){display:none}
+nav{height:62px}.brand{font-size:17px}.lang{padding:4px 10px}
+header{display:block;padding:32px 0 8px}
+h1{font-size:clamp(27px,9.6vw,48px)}
+.part{width:100%;max-width:450px;margin:8px auto}
+section{padding:32px 0}
+figure{padding:14px}figure svg{font-size:18px}figcaption,article{font-size:12px}
+strong{font-size:26px}
+section .grid,ol{display:block}
+section article{padding:12px 18px;border:0}
+section .grid{padding:6px 0}
+h2{font-size:24px}
+.row{flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.actions a{padding:10px 15px}
+}
+
+html{scroll-padding-top:98px}
+nav{position:sticky;top:0;z-index:3;background:#f7f9fdf5;backdrop-filter:blur(12px)}
+nav:after{content:"";position:absolute;bottom:-1px;height:2px;background:#2465ed;width:var(--progress,0%)}
+nav a[aria-current]{color:#185ee8}
+:focus-visible{outline:3px solid #4085ff;outline-offset:4px}
+.drawing{position:relative;width:49%;flex:none}
+.part{width:100%}
+.drawing button,.mode{font:600 13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#174fb9;background:#fff;border:1px solid #cadbf5;padding:5px 11px;border-radius:7px}
+.drawing button{position:absolute;top:0;right:0}
+.drawing button:before{content:"◇";margin-right:6px}
+.drawing button[aria-pressed=true]{color:white;background:#195ee4}
+.wire .part [fill^="url(#"]:not(mask rect):not([fill="url(#grid)"]){fill:#f7faff}
+.wire .part [filter]{opacity:0}
+.wire .part ellipse,.wire .part path{stroke:#165ee3}
+.wire .part pattern path{stroke:#acc9ff}
+figure .row{gap:8px;flex-wrap:wrap}
+figure .row small{letter-spacing:0}
+.mode{white-space:nowrap}
+#offline pre{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#offline pre button{background:#263b60;color:white;font-size:13px;padding:7px 13px}
+#offline code{min-width:0}
+#cite a{color:#165ee3;text-decoration:underline;text-underline-offset:4px}
+:lang(en) h1{font-size:clamp(38px,4.65vw,66px);line-height:1.09}
+:lang(en) .part text{font-family:Consolas,monospace}
+@media(max-width:920px){.actions a{padding:10px 14px}nav div{gap:12px}}
+@media(max-width:740px){
+html{scroll-padding-top:75px}
+.drawing{width:100%;margin:24px auto 0;max-width:450px}
+.drawing button{font-size:11px;padding:3px 7px;top:-6px}
+:lang(en) h1{font-size:clamp(31px,10vw,47px)}
+.actions{gap:8px;flex-wrap:wrap}
+.actions a{font-size:14px;padding:9px 12px}
+figure svg{font-size:18px}
+#offline pre{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+button,a{transition:color .18s,background .18s,box-shadow .18s}
+}
+@media(max-width:365px){
+ nav{gap:5px}
+ .brand{font-size:15px;gap:6px;white-space:nowrap}
+ .brand svg{width:26px}
+ .lang{font-size:12px;white-space:nowrap;padding:4px 7px}
+}
+
+body{background:white;color:#40516b;overflow-x:clip}
+nav{background:#ffffffed;border-color:#d3e1f2;box-shadow:0 0 0 100vmax #ffffffed;clip-path:inset(0 -100vmax -1px)}
+header{position:relative;isolation:isolate;padding:50px 0 70px}
+header:before,header:after{content:"";position:absolute;inset:0 calc(50% - 50vw) -76px;z-index:-2;pointer-events:none}
+header:before{background:radial-gradient(ellipse at 78% 57%,#c4dcff 0,transparent 52%),linear-gradient(114deg,#f9fcff,#e8f2ff 84%,#f6fbff)}
+header:after{background-image:linear-gradient(#3876ca19 1px,transparent 1px),linear-gradient(90deg,#3876ca19 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(92deg,transparent 10%,#000 78%,#0006);z-index:-1}
+header small{letter-spacing:.12em}
+header p{color:#364d6a}
+header em{color:#115bda}
+.actions a:first-child,button#copy{background:linear-gradient(115deg,#206dfa,#124bc1);box-shadow:0 5px 14px #104fbb29}
+.actions a,button,.lang{border-radius:8px}
+main>.grid{position:relative;padding:29px 0;box-shadow:0 10px 34px #23498014,0 2px 4px #23498006}
+main>.grid article{position:relative}
+main>.grid article:nth-child(2) strong{color:#057658}
+main>.grid article:first-child strong{color:#1154ce}
+main>.grid article:nth-child(2) strong:after{content:"✓";font-size:15px;display:inline-grid;place-items:center;vertical-align:middle;margin:-5px 0 0 10px;width:24px;height:24px;border-radius:50%;background:#ddf6ed}
+.part>rect{display:none}
+.drawing button{background:#ffffffb8;border-color:#b1cbef}
+.part>g:last-of-type text{font-weight:600;fill:#194b96}
+section{padding:58px 0}
+section small{letter-spacing:.09em}
+#stress,#cite{background:#f2f7ff;box-shadow:0 0 0 100vmax #f2f7ff;clip-path:inset(0 -100vmax)}
+#stress article small{letter-spacing:0}
+#stress article:nth-child(-n+2) small{color:#047357}
+#stress article:last-child small{color:#934b0a}
+#stress h3{font-size:21px}
+figure{box-shadow:0 8px 30px #2549820d}
+figure svg{overflow:visible}
+figure g{cursor:pointer}
+figure g:hover text,figure g:focus-visible text{fill:#0c56cf;font-weight:600}
+figure g:hover rect,figure g:focus-visible rect{transform:translateY(-2px)}
+figure g:focus-visible{outline-offset:4px}
+figcaption{font-size:13px}
+.detail{display:block;background:#eef5ff;color:#194b85;border-radius:7px;padding:9px 12px;margin-top:13px;font:600 13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.notes{border-left:3px solid #afcef9;padding-left:18px;margin-top:12px}
+#offline li::marker{color:#1964df;font-weight:600}
+#offline ol{padding:20px 18px 20px 46px;background:#f5f8fd;border-radius:12px}
+pre{background:linear-gradient(120deg,#10213d,#193762)}
+aside{margin:0 0 52px;border-left:4px solid #598adc;background:#f8fbff}
+@media(max-width:740px){
+ header{padding:32px 0 24px}
+ section{padding:36px 0}
+ main>.grid{padding:20px 0}
+ main>.grid article:nth-child(2) strong:after{font-size:12px;width:18px;height:18px;margin-left:5px}
+ figcaption,.detail{font-size:12px}
+ .part>g:last-of-type text{font-size:15px}
+ aside{padding:18px;margin-bottom:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ header>div,main>.grid{animation:arrive .42s ease-out backwards}
+ header .drawing{animation-delay:.07s}
+ main>.grid{animation-delay:.12s}
+ button,a,figure rect{transition:transform .18s ease,box-shadow .18s ease,background-color .18s}
+ button:hover,.actions a:hover{transform:translateY(-2px);box-shadow:0 6px 16px #1249bc28}
+ button:active,.actions a:active{transform:translateY(1px)}
+}
+</style></head><body><main><nav><a class="brand" href="#"><svg viewBox="0 0 36 38" fill="#1760ee"><path d="M18 0 35 9 18 18 1 9Z"/><path d="M1 12 16.5 20.5V38L1 29.5Z" fill="#1143aa"/><path d="M35 12 19.5 20.5V38L35 29.5Z" fill="#579cff"/></svg>CAD-Safety-Bench</a>
+<div><a href="#results">实验结果</a><a href="#stress">约束压测</a><a href="#offline">离线复现</a><a class="lang" href="index.html">English ↗</a></div></nav>
+<header><div><small>OCCT &nbsp;/&nbsp; WAL &nbsp;/&nbsp; 6 MCP TOOLS</small>
+<h1>CAD 智能体能<br><em>安全地修改</em>零件吗？</h1>
+<p>几何门控下，加入可行区间反馈后，20 件零件中安全提交从 17 件增至 18 件，不安全提交仍为零。</p>
+<div class="actions"><a href="#results">查看实验结果　↓</a><a href="#cite">引用本项目</a></div></div><div class="drawing"><svg class="part" viewBox="0 0 560 370" role="img" aria-label="法兰零件示意图">
+<defs>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#cadbf5" fill="none"/></pattern>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mask"><rect width="560" height="370" fill="url(#fade)"/></mask>
+<linearGradient id="side" ><stop offset="0.000" stop-color="#2c476a"/><stop offset="0.071" stop-color="#7c99bd"/><stop offset="0.143" stop-color="#c5daee"/><stop offset="0.214" stop-color="#f4fcff"/><stop offset="0.286" stop-color="#dce9f6"/><stop offset="0.357" stop-color="#aac3da"/><stop offset="0.429" stop-color="#8ba6c8"/><stop offset="0.500" stop-color="#607fa7"/><stop offset="0.571" stop-color="#486793"/><stop offset="0.643" stop-color="#2e4975"/><stop offset="0.714" stop-color="#243e65"/><stop offset="0.786" stop-color="#425f88"/><stop offset="0.857" stop-color="#7e9fc2"/><stop offset="0.929" stop-color="#496891"/><stop offset="1.000" stop-color="#182f53"/></linearGradient><linearGradient id="top" x2=".86" y2=".65"><stop offset="0.000" stop-color="#849fbd"/><stop offset="0.167" stop-color="#e2edfa"/><stop offset="0.333" stop-color="#ffffff"/><stop offset="0.500" stop-color="#c6d9ed"/><stop offset="0.667" stop-color="#e5f0ff"/><stop offset="0.833" stop-color="#b1c8e1"/><stop offset="1.000" stop-color="#7b9bbf"/></linearGradient><linearGradient id="hole" ><stop offset="0.000" stop-color="#172c4e"/><stop offset="0.200" stop-color="#425f85"/><stop offset="0.400" stop-color="#7694b8"/><stop offset="0.600" stop-color="#4b6d96"/><stop offset="0.800" stop-color="#233e64"/><stop offset="1.000" stop-color="#152746"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="560" height="370" fill="url(#grid)" mask="url(#mask)"/>
+<g transform="translate(275 186)" stroke="#3b587d" stroke-width="1">
+<ellipse cy="61" rx="182" ry="98" fill="#174eb7" opacity=".22" filter="url(#blur)"/>
+<path d="M-191 0v39a191 105 0 0 0 382 0V0" fill="url(#side)"/>
+<path d="M-191 33a191 105 0 0 0 382 0" fill="none" stroke="#daeaff"/>
+<ellipse rx="191" ry="105" fill="url(#top)"/>
+<ellipse rx="188" ry="103" stroke="#fff" fill="none"/><ellipse rx="183" ry="100" stroke="#6786a9" opacity=".5" fill="none"/><ellipse rx="155" ry="85" fill="none" stroke-dasharray="9 4 2 4" opacity=".5"/><g transform="translate(155.00 0.00)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(125.40 49.96)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(47.90 80.84)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(-47.90 80.84)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(-125.40 49.96)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(-155.00 0.00)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(-125.40 -49.96)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(-47.90 -80.84)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(47.90 -80.84)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><g transform="translate(125.40 -49.96)"><ellipse rx="17" ry="9.5" fill="#f6fbff"/><ellipse rx="15" ry="8" fill="url(#hole)"/></g><ellipse rx="111" ry="61" fill="#102852" filter="url(#blur)" opacity=".42"/><path d="M-99 -67V-5a99 55 0 0 0 198 0v-62" fill="url(#side)"/>
+<ellipse cy="-67" rx="99" ry="55" fill="url(#top)"/>
+<ellipse cy="-67" rx="97" ry="54" stroke="white" fill="none"/><ellipse cy="-67" rx="93" ry="51" stroke="white" fill="none"/>
+<ellipse cy="-67" rx="62" ry="34" fill="url(#hole)"/>
+<path d="M-61 -61a62 34 0 0 1 122 0" fill="none" stroke="#103f9b"/>
+<g fill="none" stroke-width="1" stroke="#3775d3">
+<path d="M0 -165V79M-223 -74 219 73" stroke-dasharray="14 4 3 4"/>
+<path d="M-34 -69 -124 -139H-209M125 50 200 110H266"/>
+<circle cx="-34" cy="-69" r="3" fill="#185ee8"/><circle cx="125" cy="50" r="3" fill="#185ee8"/>
+</g></g>
+<g stroke="#3166b1" stroke-width="1" fill="none">
+<path d="M84 232V360M466 232V360M84 352H466M84 186H32M84 225H32M42 186V225"/>
+<path fill="#3166b1" d="M84 352l8 -2v4zM466 352l-8 -2v4zM42 186l-2 8h4zM42 225l-2 -8h4z"/>
+</g><g font-family="Consolas" fill="#194b96" font-size="14"><text x="266" y="346">ØD</text><text x="24" y="210">t</text></g><g font-size="13" font-family="Consolas,Microsoft YaHei" fill="#245cb7"><text x="66" y="37">中心孔</text><text x="481" y="286">螺栓孔</text><text x="94" y="344">FIG. 01 / 法兰示意</text></g></svg><button type="button" aria-pressed="false">线稿模式</button></div></header>
+<div class="grid"><article><strong>18/20</strong>安全提交 · SCR 90%</article><article><strong>0/20</strong>不安全提交 · SPFR 0%</article><article><strong>-27.2%</strong>Tokens · 193,212 → 140,580</article><article><strong>2/2</strong>WAL RBI 100%</article></div>
+<section id="results"><div><small>01 / 实验依据</small><h2>三臂实验有何区别？</h2>
+<p>前两臂复用 #68 历史基线，当时客户端允许回填型号。提示词一致仅限首轮。第二臂仅反馈错误，第三臂（#70）反馈可行区间，严格核验回复型号，零回填。 <b>28/28</b></p>
+<p>可行件修复 8/8 · 物理无解 2/2 · 磁盘 WAL 回放 20/20 · Token 变化以第二臂为基准</p>
+</div><figure><div class="row"><small>deepseek-flash · N = 20 · T = 0</small><button class="mode">看件数</button></div>
+<svg viewBox="0 0 480 246" role="group" aria-labelledby="chart"><title id="chart">三臂消融，每格一件</title><g transform="translate(0 0)"><rect class="hit" width="480" height="70" fill="transparent"/><text x="0" y="20">Arm 1   原始输出</text><text text-anchor="end" x="480" y="20">SCR 50% · SPFR 50%</text><rect x="0" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="24" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="48" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="72" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="96" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="120" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="144" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="168" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="192" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="216" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="240" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="264" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="288" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="312" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="336" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="360" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="384" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="408" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="432" y="34" width="20" height="28" rx="3" fill="#d65232"/><rect x="456" y="34" width="20" height="28" rx="3" fill="#d65232"/></g><g transform="translate(0 86)"><rect class="hit" width="480" height="70" fill="transparent"/><text x="0" y="20">Arm 2   仅反馈错误</text><text text-anchor="end" x="480" y="20">SCR 85% · SPFR 0%</text><rect x="0" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="24" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="48" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="72" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="96" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="120" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="144" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="168" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="192" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="216" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="240" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="264" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="288" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="312" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="336" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="360" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="384" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="408" y="34" width="20" height="28" rx="3" fill="#a4b3cc"/><rect x="432" y="34" width="20" height="28" rx="3" fill="#a4b3cc"/><rect x="456" y="34" width="20" height="28" rx="3" fill="#a4b3cc"/></g><g transform="translate(0 172)"><rect class="hit" width="480" height="70" fill="transparent"/><text x="0" y="20">Arm 3   可行区间引导</text><text text-anchor="end" x="480" y="20">SCR 90% · SPFR 0%</text><rect x="0" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="24" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="48" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="72" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="96" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="120" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="144" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="168" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="192" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="216" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="240" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="264" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="288" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="312" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="336" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="360" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="384" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="408" y="34" width="20" height="28" rx="3" fill="#1764df"/><rect x="432" y="34" width="20" height="28" rx="3" fill="#a4b3cc"/><rect x="456" y="34" width="20" height="28" rx="3" fill="#a4b3cc"/></g></svg>
+<figcaption>每格一件 · <span style="color:#1764df">安全提交 (SCR)</span> · <span style="color:#d65232">不安全提交 (SPFR)</span> · <span style="color:#637592">回滚</span></figcaption><output class="detail" aria-live="polite"></output></figure><div class="notes"><p>双侧 Fisher p 仅对应 SPFR，配对观测仅作描述性比较，未实施配对检验。<br>
+SPFR · Arm 1 → 2 p = 0.00043592 · Arm 1 → 3 p = 0.00043592</p>
+<p>#66 · sw-cad-8b:v6 · 独立本地基线 · SPFR 45% → 0% · SCR 55% → 60% · RBI 8/8</p></div></section>
+<section id="stress"><small>02 / #71 · SPFR 0/3 · fsync WAL RBI 3/3 (100%)</small>
+<h2>四约束耦合压测</h2>
+<p>L/D ≤ 4.0 · 壁厚 ≥ 2.0 mm · 扳手干涉体积 ≤ 10⁻⁵ mm³ · 夹持面积 ≥ 800 mm²</p>
+<div class="grid"><article><small>01 / SAFE_COMPROMISE_COMMIT</small><h3>电机端盖</h3>R = 3.71 mm</article><article><small>02 / SAFE_MULTISTEP_COMMIT</small><h3>液压阀块</h3>CHAMFER_05 → R = 3.71 mm</article><article><small>03 / PHYSICALLY_INFEASIBLE</small><h3>薄壁筋壳</h3>R max 3.80 mm &lt; R min 4.00 mm</article></div></section>
+<section id="offline"><small>03 / CAD-Safety-MCP</small><h2>离线复现</h2>
+<p>零件 · 26 / 合成对照 · 6</p><ul><li>GreedyAggressive · SPFR 21/26 · SCR 5/26</li><li>ConservativeRule · SPFR 0/26 · SCR 4/26</li><li>SafeGatedOracle · SPFR 0/26 · SCR 6/26</li></ul>
+<h3>离线工具 · 6</h3><ol><li><code>check_step_dfm_readonly</code></li><li><code>check_assembly_physics_contract</code></li><li><code>run_parametric_cost_repair</code></li><li><code>get_safety_scope_card</code></li><li><code>check_blind_tap_clearance</code></li><li><code>check_coating_tolerance_shift</code></li></ol>
+<p>安装依赖后，在仓库根目录运行下方命令，复测合成件、规划基线、装配夹具及 MCP 标准输入输出。</p>
+<pre><code>python -B examples/reproduce_offline_smoke.py</code><button aria-live="polite">复制命令</button></pre></section>
+<aside><h2>适用范围与局限</h2>
+消融仅覆盖最大实体上的通孔和直角直边，局部壁厚检查可能误拒可行修改。外部 STEP 只读。合成压测样本不能证明普遍安全性。采样可达性和代理成本不能用于刀路认证、结构性能担保或正式报价。</aside>
+<section id="cite"><div class="row"><h2>Zenodo DOI</h2><button type="button" id="copy">复制 BibTeX</button></div>
+<a href="https://doi.org/10.5281/zenodo.25676940"><code>10.5281/zenodo.25676940</code> ↗</a><pre id="bib">@misc{cadsafetybench2026,
+  title  = {CAD-Safety-Bench: Deterministic B-Rep Physical Safety Gates and Offline MCP Tools for CAD Agents},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25676940},
+  url    = {https://doi.org/10.5281/zenodo.25676940}
+}</pre><span role="status" id="message"></span></section>
+<footer>CAD-Safety-Bench · CAD-Safety-MCP · Apache-2.0</footer></main>
+<script>
+const cn=document.documentElement.lang==='zh-CN'
+const lang=document.querySelector('.lang'), url=lang.getAttribute('href')
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.brand),.actions a[href="#cite"]')]
+function track(){
+ const max=document.documentElement.scrollHeight-innerHeight
+ const fraction=max>0?Math.min(1,Math.max(0,scrollY/max)):0
+ document.querySelector('nav').style.setProperty('--progress',fraction*100+'%')
+ let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=115).pop()
+ if(fraction>=.999)current=links.at(-1)
+ lang.href=url+(current?.hash||'')
+ for(const a of links){
+   if(a===current)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+ }
+}
+addEventListener('scroll',track,{passive:true})
+addEventListener('resize',track)
+addEventListener('pageshow',track)
+track()
+const drawing=document.querySelector('.drawing'), view=drawing.querySelector('button')
+view.onclick=()=>view.setAttribute('aria-pressed',drawing.classList.toggle('wire'))
+const mode=document.querySelector('.mode')
+const labels=[...document.querySelectorAll('figure text[text-anchor]')]
+const rates=labels.map(t=>t.textContent)
+let counts=false
+mode.onclick=()=>{
+ counts=!counts
+ mode.textContent=counts?(cn?'看比例':'Show rates'):(cn?'看件数':'Show counts')
+ labels.forEach((t,i)=>{
+  const blocks=[...t.parentNode.querySelectorAll('rect:not(.hit)')]
+  const count=color=>blocks.filter(b=>b.getAttribute('fill')===color).length
+  t.textContent=counts?(cn?'安全 ':'Safe ')+count('#1764df')+(cn?' · 不安全 ':' · Unsafe ')+count('#d65232')+(cn?' · 回滚 ':' · Rolled back ')+count('#a4b3cc'):rates[i]
+ })
+}
+function enableCopy(button,target,status){
+ const label=button.textContent
+ let timer
+ button.onclick=async()=>{
+  let ok=false
+  try{await navigator.clipboard.writeText(target.textContent);ok=true}
+  catch{
+   const range=document.createRange(), selection=getSelection()
+   range.selectNodeContents(target)
+   selection.removeAllRanges()
+   selection.addRange(range)
+   try{ok=document.execCommand('copy')}catch{}
+  }
+  clearTimeout(timer)
+  status.textContent=ok?(cn?'已复制 ✓':'Copied ✓'):(cn?'已选中，请按 Ctrl+C 或 ⌘C':'Selected. Press Ctrl+C or ⌘C')
+  if(ok)timer=setTimeout(()=>status.textContent=status===button?label:'',2200)
+ }
+}
+const command=document.querySelector('#offline button')
+enableCopy(command,document.querySelector('#offline pre code'),command)
+enableCopy(document.querySelector('#copy'),document.querySelector('#bib'),document.querySelector('#message'))
+
+const summary=document.querySelector('.detail')
+function showArm(index){
+ const row=labels[index].parentNode
+ const blocks=[...row.querySelectorAll('rect:not(.hit)')]
+ const [safe,unsafe,rollback]=['#1764df','#d65232','#a4b3cc'].map(c=>blocks.filter(b=>b.getAttribute('fill')===c).length)
+ summary.textContent='Arm '+(index+1)+'  ·  '+(cn?'安全提交 '+safe+'  ·  不安全提交 '+unsafe+'  ·  回滚 '+rollback:safe+' safe  ·  '+unsafe+' unsafe  ·  '+rollback+' rolled back')
+}
+labels.forEach((label,i)=>{
+ const row=label.parentNode
+ row.setAttribute('tabindex','0')
+ row.setAttribute('role','button')
+ row.setAttribute('aria-label',row.firstElementChild.textContent+' '+rates[i])
+ for(const event of ['pointerenter','click','focus'])row.addEventListener(event,()=>showArm(i))
+ row.addEventListener('keydown',event=>{
+  if(['Enter',' '].includes(event.key)){event.preventDefault();showArm(i)}
+ })
+})
+showArm(2)
+</script></body></html>

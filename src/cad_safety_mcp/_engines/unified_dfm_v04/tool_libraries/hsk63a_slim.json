@@ -1,0 +1,61 @@
+{
+  "library_name": "hsk63a_slim",
+  "min_wall_thickness_mm": 0.8,
+  "max_tilt_deg": 75,
+  "holders": [
+    {
+      "holder_id": "HSK63A_SLIM",
+      "steps": [
+        [
+          0,
+          5
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          55,
+          16
+        ],
+        [
+          70,
+          31.5
+        ],
+        [
+          85,
+          31.5
+        ]
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "tool_id": "HSK63A_SLIM_1",
+      "flute_radius_mm": 0.5,
+      "flute_length_mm": 6,
+      "shank_radius_mm": 1.5,
+      "total_length_mm": 32,
+      "holder_id": "HSK63A_SLIM",
+      "stiffness_weight": 0.18
+    },
+    {
+      "tool_id": "HSK63A_SLIM_2",
+      "flute_radius_mm": 1.25,
+      "flute_length_mm": 15,
+      "shank_radius_mm": 2,
+      "total_length_mm": 45,
+      "holder_id": "HSK63A_SLIM",
+      "stiffness_weight": 0.32
+    },
+    {
+      "tool_id": "HSK63A_SLIM_3",
+      "flute_radius_mm": 3,
+      "flute_length_mm": 28,
+      "shank_radius_mm": 3,
+      "total_length_mm": 65,
+      "holder_id": "HSK63A_SLIM",
+      "stiffness_weight": 0.55
+    }
+  ]
+}

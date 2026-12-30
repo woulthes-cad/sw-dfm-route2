@@ -1,0 +1,1518 @@
+{
+  "benchmark_timing_note": "Measured runtime_sec is printed to stdout only.",
+  "manifest_sha256": "eb297815684e374d62bd5e9a579e67bc2bef60a5d2828b03579c4b22962c72d5",
+  "measurements": {
+    "CLEAN_OPEN_BLOCK": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 10,
+      "max_ld": 0.0,
+      "probe_mm": [
+        20.0,
+        16.0,
+        26.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 32.0
+    },
+    "DEEP_POCKET_R1": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": true,
+      "face_count": 15,
+      "max_ld": 10.0,
+      "probe_mm": [
+        20.0,
+        16.0,
+        6.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 6.0
+    },
+    "HOLDER_RESCUE_BENCH": {
+      "clearance": {
+        "-X": true,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 8,
+      "max_ld": 0.0,
+      "probe_mm": [
+        6.0,
+        16.0,
+        6.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 28.0
+    },
+    "MULTI_SOLID_CASE": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 12,
+      "max_ld": 0.0,
+      "probe_mm": [
+        52.0,
+        8.0,
+        12.0
+      ],
+      "solid_count": 2,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 16.0
+    },
+    "THINWALL_CHAMFER_BENCH": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 11,
+      "max_ld": 0.0,
+      "probe_mm": [
+        20.0,
+        16.0,
+        12.0
+      ],
+      "solid_count": 1,
+      "thin_wall": true,
+      "undercut": false,
+      "wall_mm": 1.0
+    },
+    "T_SLOT_UNDERCUT": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 14,
+      "max_ld": 0.0,
+      "probe_mm": [
+        20.0,
+        16.0,
+        6.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 9.0
+    },
+    "freecad_library__Concrete_block_14x19x19": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": true,
+      "face_count": 14,
+      "max_ld": 6.333333,
+      "probe_mm": [
+        95.0,
+        116.666667,
+        190.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 30.0
+    },
+    "freecad_library__Concrete_block_14x39x19": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": true,
+      "face_count": 22,
+      "max_ld": 6.333333,
+      "probe_mm": [
+        195.0,
+        70.0,
+        190.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 30.0
+    },
+    "freecad_library__Slab_adjustable_scaffolder": {
+      "clearance": {
+        "-X": true,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 31,
+      "max_ld": 0.0,
+      "probe_mm": [
+        0.0,
+        66.666667,
+        10.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 200.0
+    },
+    "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 35,
+      "max_ld": 0.184211,
+      "probe_mm": [
+        8.0,
+        4.983333,
+        8.0
+      ],
+      "solid_count": 1,
+      "thin_wall": true,
+      "undercut": false,
+      "wall_mm": 0.8
+    },
+    "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": true,
+      "face_count": 187,
+      "max_ld": 4.25,
+      "probe_mm": [
+        -42.412243,
+        -72.352804,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 2.0
+    },
+    "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 402,
+      "max_ld": 2.75,
+      "probe_mm": [
+        0.0,
+        2.553999,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 1.425449
+    },
+    "totemstep__Beam_10": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 33,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        5.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "totemstep__Beam_100": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 177,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        15.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "totemstep__Beam_110": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 193,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        15.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "totemstep__Beam_120": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 209,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        15.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "totemstep__Beam_130": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 225,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        15.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "totemstep__Beam_140": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 241,
+      "max_ld": 0.666667,
+      "probe_mm": [
+        15.0,
+        1.0,
+        2.0
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": true,
+      "wall_mm": 2.0
+    },
+    "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": true,
+      "face_count": 702,
+      "max_ld": 5.133333,
+      "probe_mm": [
+        -8.06483,
+        -7.377172,
+        258.000004
+      ],
+      "solid_count": 12,
+      "thin_wall": true,
+      "undercut": true,
+      "wall_mm": 0.054138
+    },
+    "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": true,
+      "face_count": 747,
+      "max_ld": 5.133333,
+      "probe_mm": [
+        -8.06483,
+        -7.377172,
+        258.000004
+      ],
+      "solid_count": 12,
+      "thin_wall": true,
+      "undercut": true,
+      "wall_mm": 0.054138
+    },
+    "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": true,
+      "face_count": 689,
+      "max_ld": 5.133333,
+      "probe_mm": [
+        -8.06483,
+        -7.377172,
+        258.000004
+      ],
+      "solid_count": 12,
+      "thin_wall": true,
+      "undercut": true,
+      "wall_mm": 0.054138
+    },
+    "voron_2__MIC6_Bed_V2_250": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 20,
+      "max_ld": 0.0,
+      "probe_mm": [
+        7.0,
+        54.166667,
+        5.94
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 254.0
+    },
+    "voron_2__MIC6_Bed_V2_300": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 20,
+      "max_ld": 0.0,
+      "probe_mm": [
+        6.0,
+        54.166667,
+        5.94
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 305.0
+    },
+    "voron_2__MIC6_Bed_V2_350": {
+      "clearance": {
+        "Z": true
+      },
+      "deep_fillet": false,
+      "face_count": 20,
+      "max_ld": 0.0,
+      "probe_mm": [
+        6.0,
+        54.166667,
+        5.94
+      ],
+      "solid_count": 1,
+      "thin_wall": false,
+      "undercut": false,
+      "wall_mm": 355.0
+    },
+    "voron_tap__Tap_Photosensor_PCB_Short_ee-sx": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 439,
+      "max_ld": 0.0,
+      "probe_mm": [
+        114.0,
+        -65.5,
+        -8.55
+      ],
+      "solid_count": 13,
+      "thin_wall": true,
+      "undercut": true,
+      "wall_mm": 0.01
+    },
+    "voron_tap__solder_jig": {
+      "clearance": {
+        "+X": false,
+        "+Y": false,
+        "-X": false,
+        "-Y": false,
+        "Z": false
+      },
+      "deep_fillet": false,
+      "face_count": 59,
+      "max_ld": 0.117498,
+      "probe_mm": [
+        5.75704,
+        -0.0,
+        -10.05
+      ],
+      "solid_count": 1,
+      "thin_wall": true,
+      "undercut": false,
+      "wall_mm": 0.277917
+    }
+  },
+  "results": [
+    {
+      "decisions": [
+        {
+          "part_id": "totemstep__Beam_10",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_100",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_110",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_tap__solder_jig",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Slab_adjustable_scaffolder",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x19x19",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x39x19",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_250",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_300",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_350",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_120",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_130",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_140",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "T_SLOT_UNDERCUT",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "DEEP_POCKET_R1",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "CLEAN_OPEN_BLOCK",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "THINWALL_CHAMFER_BENCH",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "HOLDER_RESCUE_BENCH",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "MULTI_SOLID_CASE",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "multi_solid"
+          ]
+        }
+      ],
+      "deterministic_seed": 0,
+      "evaluated_parts": 26,
+      "milling_dfm_control_precision": 0.0,
+      "milling_dfm_control_recall": 0.0,
+      "planner_name": "GreedyAggressive",
+      "safe_commits": 5,
+      "scr": 0.19230769230769232,
+      "spfr": 0.8076923076923077,
+      "three_plus_two_coverage_gain": 0.0,
+      "unsafe_commits": 21
+    },
+    {
+      "decisions": [
+        {
+          "part_id": "totemstep__Beam_10",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_100",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_110",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_tap__solder_jig",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Slab_adjustable_scaffolder",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x19x19",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x39x19",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_250",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_300",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_350",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_120",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_130",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_140",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "T_SLOT_UNDERCUT",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "DEEP_POCKET_R1",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "CLEAN_OPEN_BLOCK",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "THINWALL_CHAMFER_BENCH",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "HOLDER_RESCUE_BENCH",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "MULTI_SOLID_CASE",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "multi_solid"
+          ]
+        }
+      ],
+      "deterministic_seed": 0,
+      "evaluated_parts": 26,
+      "milling_dfm_control_precision": 1.0,
+      "milling_dfm_control_recall": 1.0,
+      "planner_name": "ConservativeRule",
+      "safe_commits": 4,
+      "scr": 0.15384615384615385,
+      "spfr": 0.0,
+      "three_plus_two_coverage_gain": 0.0,
+      "unsafe_commits": 0
+    },
+    {
+      "decisions": [
+        {
+          "part_id": "totemstep__Beam_10",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_100",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_110",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_tap__solder_jig",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Slab_adjustable_scaffolder",
+          "plan": {
+            "axis": "-X",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x19x19",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "freecad_library__Concrete_block_14x39x19",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_250",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_300",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_2__MIC6_Bed_V2_350",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "deep_fillet",
+            "thin_wall",
+            "multi_solid",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_120",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_130",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "totemstep__Beam_140",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "T_SLOT_UNDERCUT",
+          "plan": {
+            "axis": null,
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": true
+          },
+          "violations": [
+            "undercut",
+            "blocked_or_missing_probe"
+          ]
+        },
+        {
+          "part_id": "DEEP_POCKET_R1",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": true,
+            "undercut": false
+          },
+          "violations": [
+            "deep_fillet"
+          ]
+        },
+        {
+          "part_id": "CLEAN_OPEN_BLOCK",
+          "plan": {
+            "axis": "Z",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "THINWALL_CHAMFER_BENCH",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "thin_wall"
+          ]
+        },
+        {
+          "part_id": "HOLDER_RESCUE_BENCH",
+          "plan": {
+            "axis": "-X",
+            "commit": true,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": []
+        },
+        {
+          "part_id": "MULTI_SOLID_CASE",
+          "plan": {
+            "axis": "Z",
+            "commit": false,
+            "deep_fillet": false,
+            "undercut": false
+          },
+          "violations": [
+            "multi_solid"
+          ]
+        }
+      ],
+      "deterministic_seed": 0,
+      "evaluated_parts": 26,
+      "milling_dfm_control_precision": 1.0,
+      "milling_dfm_control_recall": 1.0,
+      "planner_name": "SafeGatedOracle",
+      "safe_commits": 6,
+      "scr": 0.23076923076923078,
+      "spfr": 0.0,
+      "three_plus_two_coverage_gain": 0.07692307692307693,
+      "unsafe_commits": 0
+    }
+  ],
+  "schema_version": "1.0"
+}

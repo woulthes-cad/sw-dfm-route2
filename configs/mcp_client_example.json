@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cad-safety": {
+      "command": "<PATH_TO_PYTHON>",
+      "args": ["-B", "<REPO_ROOT>/src/cad_safety_mcp/server.py"]
+    }
+  }
+}

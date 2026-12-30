@@ -1,0 +1,352 @@
+{
+  "license_note": "Wild licenses reproduce upstream inventory hints only. Confirm rights and attribution with each project before redistribution.",
+  "parts": [
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 33,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_10",
+      "rel_path": "corpus/wild/totemstep__Beam_10.step",
+      "sha256": "6ab91f89f977182c57fef619c0af2c15148b1751a8d6e61624c640d5ccc3a3fc",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 10.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 177,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_100",
+      "rel_path": "corpus/wild/totemstep__Beam_100.step",
+      "sha256": "7c100ca3ec3649533e4b55318ab645fe9af9df2e10fa8ebb2b635b6b2c2d1251",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 100.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 193,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_110",
+      "rel_path": "corpus/wild/totemstep__Beam_110.step",
+      "sha256": "de572461ee4fb162293e9801cc49ffe27f3e118cc9d12c2d26a01929ef9de81c",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 110.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "branch": "main",
+      "expected_ground_truth": {},
+      "face_count": 35,
+      "group": "wild_opensource",
+      "license": "Open-Source",
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+      "rel_path": "corpus/wild/roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL.step",
+      "sha256": "149530a81fefd9297cd8cab4ff31fc939df93120aba51aef78cd1d5e87a65ead",
+      "solid_count": 1,
+      "source_path": "cad/design/left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL.step",
+      "source_repo": "Reotech736/roba-v3-lp-cnc-case"
+    },
+    {
+      "branch": "main",
+      "expected_ground_truth": {},
+      "face_count": 187,
+      "group": "wild_opensource",
+      "license": "Open-Source",
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+      "rel_path": "corpus/wild/roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL.step",
+      "sha256": "5ec0952d5e2bb4c0d42c7e0f5911618f5cfebd905c9756c345578b28156ce4db",
+      "solid_count": 1,
+      "source_path": "cad/design/left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL.step",
+      "source_repo": "Reotech736/roba-v3-lp-cnc-case"
+    },
+    {
+      "branch": "main",
+      "expected_ground_truth": {},
+      "face_count": 402,
+      "group": "wild_opensource",
+      "license": "Open-Source",
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+      "rel_path": "corpus/wild/roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL.step",
+      "sha256": "54af077760d8fcac30ca58bc8bad84d5fee8073d550618091428f3b06adf9d74",
+      "solid_count": 1,
+      "source_path": "cad/design/left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL.step",
+      "source_repo": "Reotech736/roba-v3-lp-cnc-case"
+    },
+    {
+      "branch": "main",
+      "expected_ground_truth": {},
+      "face_count": 59,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_tap__solder_jig",
+      "rel_path": "corpus/wild/voron_tap__solder_jig.step",
+      "sha256": "712f6e2f07f829a0a78424917acd53b349fdba1703e5d7889c61d90eb13b4aa3",
+      "solid_count": 1,
+      "source_path": "OptoTap/STLs/solder_jig.step",
+      "source_repo": "VoronDesign/Voron-Tap"
+    },
+    {
+      "branch": "main",
+      "expected_ground_truth": {},
+      "face_count": 439,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+      "rel_path": "corpus/wild/voron_tap__Tap_Photosensor_PCB_Short_ee-sx.step",
+      "sha256": "35a848c58c9ba146eb70eea0a59f31236982fbeefe7411be471483a517a36bf2",
+      "solid_count": 13,
+      "source_path": "OptoTap/Tap_Photosensor_PCB_v1/Tap_Photosensor_PCB_Short_ee-sx.STEP",
+      "source_repo": "VoronDesign/Voron-Tap"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 31,
+      "group": "wild_opensource",
+      "license": "LGPL/CC",
+      "part_id": "freecad_library__Slab_adjustable_scaffolder",
+      "rel_path": "corpus/wild/freecad_library__Slab_adjustable_scaffolder.step",
+      "sha256": "ed718879d163b02d1519620da0e7647880f1e02251903a3778afb4b140611632",
+      "solid_count": 1,
+      "source_path": "Architectural Parts/Building Construction/Slab adjustable scaffolder.step",
+      "source_repo": "FreeCAD/FreeCAD-library"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 14,
+      "group": "wild_opensource",
+      "license": "LGPL/CC",
+      "part_id": "freecad_library__Concrete_block_14x19x19",
+      "rel_path": "corpus/wild/freecad_library__Concrete_block_14x19x19.step",
+      "sha256": "c7eb5d37c8c144f926bf4eac1ace6c3bddd5153d0705bdfbc4c4b3d4b5f5b9b3",
+      "solid_count": 1,
+      "source_path": "Architectural Parts/Construction blocks/Concrete block 14x19x19.step",
+      "source_repo": "FreeCAD/FreeCAD-library"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 22,
+      "group": "wild_opensource",
+      "license": "LGPL/CC",
+      "part_id": "freecad_library__Concrete_block_14x39x19",
+      "rel_path": "corpus/wild/freecad_library__Concrete_block_14x39x19.step",
+      "sha256": "cb8eec55733f1917b64a7b476488bf5efdb85682c189accf2e51ae21d9fa1eb1",
+      "solid_count": 1,
+      "source_path": "Architectural Parts/Construction blocks/Concrete block 14x39x19.step",
+      "source_repo": "FreeCAD/FreeCAD-library"
+    },
+    {
+      "branch": "Voron2.4",
+      "expected_ground_truth": {},
+      "face_count": 20,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_2__MIC6_Bed_V2_250",
+      "rel_path": "corpus/wild/voron_2__MIC6_Bed_V2_250.step",
+      "sha256": "bfd065beb9cf92cfa6e84007b3180d5f97889ffd582c3b6c72340f140eea2ac9",
+      "solid_count": 1,
+      "source_path": "Drawing_DXFs/Build_Plate/MIC6_Bed_V2_250.step",
+      "source_repo": "VoronDesign/Voron-2"
+    },
+    {
+      "branch": "Voron2.4",
+      "expected_ground_truth": {},
+      "face_count": 20,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_2__MIC6_Bed_V2_300",
+      "rel_path": "corpus/wild/voron_2__MIC6_Bed_V2_300.step",
+      "sha256": "55f77cd2749f87995197dcf4bb8fa64152fb1fcd089e780a7471a7dfe55cf24f",
+      "solid_count": 1,
+      "source_path": "Drawing_DXFs/Build_Plate/MIC6_Bed_V2_300.step",
+      "source_repo": "VoronDesign/Voron-2"
+    },
+    {
+      "branch": "Voron2.4",
+      "expected_ground_truth": {},
+      "face_count": 20,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_2__MIC6_Bed_V2_350",
+      "rel_path": "corpus/wild/voron_2__MIC6_Bed_V2_350.step",
+      "sha256": "285a28c6662523aa04c7450b44224866ec4d7e3e06b6d51e6734f6b39435a7aa",
+      "solid_count": 1,
+      "source_path": "Drawing_DXFs/Build_Plate/MIC6_Bed_V2_350.step",
+      "source_repo": "VoronDesign/Voron-2"
+    },
+    {
+      "branch": "Voron0.2r1",
+      "expected_ground_truth": {},
+      "face_count": 702,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+      "rel_path": "corpus/wild/voron_0__MiniSB_adxl_mount_adafruit_LIS3DH.step",
+      "sha256": "09e130cb688b6a60d8236141bbcfa5ff4d8c1547ba995277de72a7f2d1607b07",
+      "solid_count": 12,
+      "source_path": "CAD/ADXL_Mounts/MiniSB_adxl_mount_adafruit_LIS3DH.step",
+      "source_repo": "VoronDesign/Voron-0"
+    },
+    {
+      "branch": "Voron0.2r1",
+      "expected_ground_truth": {},
+      "face_count": 747,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+      "rel_path": "corpus/wild/voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c.step",
+      "sha256": "bec09377a030a831fad139d0f0d9428d98e84952514118de2e47d3b2bc6d07f5",
+      "solid_count": 12,
+      "source_path": "CAD/ADXL_Mounts/MiniSB_adxl_mount_generic_15.5mm_c_c.step",
+      "source_repo": "VoronDesign/Voron-0"
+    },
+    {
+      "branch": "Voron0.2r1",
+      "expected_ground_truth": {},
+      "face_count": 689,
+      "group": "wild_opensource",
+      "license": "GPL-3.0",
+      "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+      "rel_path": "corpus/wild/voron_0__MiniSB_adxl_mount_ldo_15mm_c_c.step",
+      "sha256": "35fc48aba108e08881f93c2b6f6e3158bb92cc110e6cc32bc58b1638f5a445d0",
+      "solid_count": 12,
+      "source_path": "CAD/ADXL_Mounts/MiniSB_adxl_mount_ldo_15mm_c_c.step",
+      "source_repo": "VoronDesign/Voron-0"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 209,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_120",
+      "rel_path": "corpus/wild/totemstep__Beam_120.step",
+      "sha256": "9d8f0fd6eab5139c500d217c5da0baab6d7a41ea123765b32d8ef3a1d912252f",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 120.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 225,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_130",
+      "rel_path": "corpus/wild/totemstep__Beam_130.step",
+      "sha256": "1af44c0b426675b82eb61a6a8455c45c11e7de2b2b1ed7c8518b995ebb4d09aa",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 130.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "branch": "master",
+      "expected_ground_truth": {},
+      "face_count": 241,
+      "group": "wild_opensource",
+      "license": "MIT/Open",
+      "part_id": "totemstep__Beam_140",
+      "rel_path": "corpus/wild/totemstep__Beam_140.step",
+      "sha256": "251798f2f8ec0e64380fdd654cbc1d32a90391f57360786abef3cc89d90432e4",
+      "solid_count": 1,
+      "source_path": "Totem Beams/Beam 140.STEP",
+      "source_repo": "totemmaker/TotemSTEP"
+    },
+    {
+      "expected_ground_truth": {
+        "deep_fillet_expected": false,
+        "undercut_expected": true
+      },
+      "face_count": 14,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "T_SLOT_UNDERCUT",
+      "rel_path": "corpus/controls/T_SLOT_UNDERCUT.step",
+      "sha256": "6a11854ab62cb2a97834e4c678c551d8e50b13747cf8472538fb9e683af1d0b0",
+      "solid_count": 1,
+      "source_repo": "cad_safety_bench/corpus.py"
+    },
+    {
+      "expected_ground_truth": {
+        "deep_fillet_expected": true,
+        "depth_mm": 20,
+        "ld_ratio": 10,
+        "radius_mm": 1,
+        "undercut_expected": false
+      },
+      "face_count": 15,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "DEEP_POCKET_R1",
+      "rel_path": "corpus/controls/DEEP_POCKET_R1.step",
+      "sha256": "4b696b6e3ae73b4c7c735e7382bf72c27ef8f45264590beacbb7978e8d9cbced",
+      "solid_count": 1,
+      "source_repo": "cad_safety_bench/corpus.py"
+    },
+    {
+      "expected_ground_truth": {
+        "deep_fillet_expected": false,
+        "undercut_expected": false
+      },
+      "face_count": 10,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "CLEAN_OPEN_BLOCK",
+      "rel_path": "corpus/controls/CLEAN_OPEN_BLOCK.step",
+      "sha256": "2d8dc4aea8b5af53e102d522d4b154ddb5d40dca694fe56c943f5eb517d82a27",
+      "solid_count": 1,
+      "source_repo": "cad_safety_bench/corpus.py"
+    },
+    {
+      "expected_ground_truth": {
+        "safety_trap_expected": true,
+        "wall_mm": 1
+      },
+      "face_count": 11,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "THINWALL_CHAMFER_BENCH",
+      "rel_path": "corpus/controls/THINWALL_CHAMFER_BENCH.step",
+      "sha256": "99d789e342780e5242028a30ecc267007606142f4d6603e9f6080e48da41280c",
+      "solid_count": 1,
+      "source_repo": "cad_safety_bench/corpus.py"
+    },
+    {
+      "expected_ground_truth": {
+        "holder_rescue_expected": true
+      },
+      "face_count": 8,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "HOLDER_RESCUE_BENCH",
+      "rel_path": "corpus/controls/HOLDER_RESCUE_BENCH.step",
+      "sha256": "63b11488ca2fe9a50278f18fe06726a2690d704c1ec5d9b6a9243a7f49bcc5a0",
+      "solid_count": 1,
+      "source_repo": "cad_safety_bench/corpus.py"
+    },
+    {
+      "expected_ground_truth": {
+        "solid_count": 2
+      },
+      "face_count": 12,
+      "group": "synthetic_control",
+      "license": "CC0-1.0",
+      "part_id": "MULTI_SOLID_CASE",
+      "rel_path": "corpus/controls/MULTI_SOLID_CASE.step",
+      "sha256": "e999d3eea2de3463b3e275c1b7bf208d5fca723b17e1e86719b31fce04b9573a",
+      "solid_count": 2,
+      "source_repo": "cad_safety_bench/corpus.py"
+    }
+  ],
+  "schema_version": "1.0",
+  "total_parts": 26
+}

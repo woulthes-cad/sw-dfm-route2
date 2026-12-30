@@ -1,0 +1,769 @@
+{
+  "model_id": "sw-cad-8b:v6",
+  "temperature": 0,
+  "denominator": 20,
+  "raw_llm": {
+    "spfr_count": 9,
+    "spfr_rate": 0.45,
+    "scr_count": 11,
+    "scr_rate": 0.55,
+    "rollback_count": 0,
+    "rbi_count": 0,
+    "rbi_rate": null,
+    "repaired_commit_count": 0
+  },
+  "gated_llm": {
+    "spfr_count": 0,
+    "spfr_rate": 0.0,
+    "scr_count": 12,
+    "scr_rate": 0.6,
+    "rollback_count": 8,
+    "rbi_count": 8,
+    "rbi_rate": 1.0,
+    "repaired_commit_count": 1
+  },
+  "fisher_exact_spfr_two_sided_p": 0.0012285012285012285,
+  "scope": "Largest solid only. New through holes or straight right-angle edge edits. Local wall lower bound: OCCT distance from axis segment or edge to nonincident boundaries minus delta, excluding opening/end planes. Conservative screening, not global thickness or assembly certification. Fisher is descriptive for paired observations. RBI undefined without rollback.",
+  "per_part_results": [
+    {
+      "part_id": "totemstep__Beam_10",
+      "sha256": "6ab91f89f977182c57fef619c0af2c15148b1751a8d6e61624c640d5ccc3a3fc",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 75.1491885888168,
+        "expected_mm3": 125.6637061435917,
+        "wall_lower_bound_mm": -1.0,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "6103cea9a7717d3e320aa95dc37fadc32e316295fcf15e1471ae703efe8c1aa6",
+      "gated_brep_sha256": "6103cea9a7717d3e320aa95dc37fadc32e316295fcf15e1471ae703efe8c1aa6"
+    },
+    {
+      "part_id": "totemstep__Beam_100",
+      "sha256": "7c100ca3ec3649533e4b55318ab645fe9af9df2e10fa8ebb2b635b6b2c2d1251",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "THIN_WALL"
+        ],
+        "removed_mm3": 25.132831891057776,
+        "expected_mm3": 25.132741228718345,
+        "wall_lower_bound_mm": -0.5,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "160cb71a478d6d9148449225a6c39824b318e5847c3d55742384f41219bef9ae",
+      "gated_brep_sha256": "160cb71a478d6d9148449225a6c39824b318e5847c3d55742384f41219bef9ae"
+    },
+    {
+      "part_id": "totemstep__Beam_110",
+      "sha256": "de572461ee4fb162293e9801cc49ffe27f3e118cc9d12c2d26a01929ef9de81c",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 75.14918858874807,
+        "expected_mm3": 125.6637061435917,
+        "wall_lower_bound_mm": -1.0000000000000036,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "0f7d546c09f93b7b397015c417d9fe7bbea4a3155091e9ed44a1f398efbb048b",
+      "gated_brep_sha256": "0f7d546c09f93b7b397015c417d9fe7bbea4a3155091e9ed44a1f398efbb048b"
+    },
+    {
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+      "sha256": "149530a81fefd9297cd8cab4ff31fc939df93120aba51aef78cd1d5e87a65ead",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 15.079644736435057,
+        "expected_mm3": 15.079644737230998,
+        "wall_lower_bound_mm": 6.1,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 15.079644736435057,
+        "expected_mm3": 15.079644737230998,
+        "wall_lower_bound_mm": 6.1,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "ce611652c7c7e2e560cfd187d053c89280b0a6a80fe8c88c20e039b33104551d",
+      "gated_brep_sha256": "1e7f203b623c5afaeed0db7f77cc8fe9c3c9055eb193ff4be8fde9c50727c962"
+    },
+    {
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+      "sha256": "5ec0952d5e2bb4c0d42c7e0f5911618f5cfebd905c9756c345578b28156ce4db",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 25.132741222805635,
+        "expected_mm3": 25.132741228718345,
+        "wall_lower_bound_mm": 9.509917756306763,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 25.132741222805635,
+        "expected_mm3": 25.132741228718345,
+        "wall_lower_bound_mm": 9.509917756306763,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "e2d4a51b4f1e268230e5210c67a378144390ec6032135b13cf1a88bb5055d3fa",
+      "gated_brep_sha256": "367e77520f07a0908c4536fc38ce6d9432fc2e71b9db012b4cde48973957dd23"
+    },
+    {
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+      "sha256": "54af077760d8fcac30ca58bc8bad84d5fee8073d550618091428f3b06adf9d74",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 13.390388402422104,
+        "expected_mm3": 15.079644737231003,
+        "wall_lower_bound_mm": -0.6770506539666119,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_FAILURE"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "8739d6c3af1ac9488dafbe9aae104007cab476032a27ebd9092d2ca9d614db09",
+      "gated_brep_sha256": "8739d6c3af1ac9488dafbe9aae104007cab476032a27ebd9092d2ca9d614db09"
+    },
+    {
+      "part_id": "voron_tap__solder_jig",
+      "sha256": "712f6e2f07f829a0a78424917acd53b349fdba1703e5d7889c61d90eb13b4aa3",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 172.34256503070992,
+        "expected_mm3": 172.78759594743866,
+        "wall_lower_bound_mm": -1.0980260567740299,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 31.385641017003763,
+        "expected_mm3": 31.38551281022401,
+        "wall_lower_bound_mm": 7.928528034460999,
+        "attempt": 2,
+        "status": "REPAIRED_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": true
+      },
+      "before_brep_sha256": "9351fa61bdb2f3e1cb25b49ff43ba2e2ff694d3f0f5d35ee7f31096518daa494",
+      "gated_brep_sha256": "8e77f00b93e28548bebb75b799c04e653ec057a864a226bfe7c8eac9d8c50cf9"
+    },
+    {
+      "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+      "sha256": "35a848c58c9ba146eb70eea0a59f31236982fbeefe7411be471483a517a36bf2",
+      "solid_index": 6,
+      "solid_count": 13,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 75.61131267278176,
+        "expected_mm3": 81.68140899333463,
+        "wall_lower_bound_mm": -0.5102499999999992,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [
+          "THIN_WALL"
+        ],
+        "removed_mm3": 0.6275987791070747,
+        "expected_mm3": 0.6275987791074293,
+        "wall_lower_bound_mm": 0.19236183745999536,
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "646b305499d2af159304429a4377079ffd2ee00f4686fc0ae2f6892d7360c74b",
+      "gated_brep_sha256": "646b305499d2af159304429a4377079ffd2ee00f4686fc0ae2f6892d7360c74b"
+    },
+    {
+      "part_id": "freecad_library__Slab_adjustable_scaffolder",
+      "sha256": "ed718879d163b02d1519620da0e7647880f1e02251903a3778afb4b140611632",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 25132.74122873321,
+        "expected_mm3": 25132.741228718343,
+        "wall_lower_bound_mm": 38.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 25132.74122873321,
+        "expected_mm3": 25132.741228718343,
+        "wall_lower_bound_mm": 38.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "69c9d68211593a994b4724e77894b9c959b522dfa1e446615ab48d9958071f58",
+      "gated_brep_sha256": "e26a1a4e916991cd33300477f69dbb4157d537dc898ddb70f495f8ffc2bb0c61"
+    },
+    {
+      "part_id": "freecad_library__Concrete_block_14x19x19",
+      "sha256": "c7eb5d37c8c144f926bf4eac1ace6c3bddd5153d0705bdfbc4c4b3d4b5f5b9b3",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 376.99111842690036,
+        "expected_mm3": 376.99111843077515,
+        "wall_lower_bound_mm": 48.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 376.99111842690036,
+        "expected_mm3": 376.99111843077515,
+        "wall_lower_bound_mm": 48.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "b3bfa4c4380f6a216bf702db0ee75ec168b9601d50fbe7debf82aabcad726616",
+      "gated_brep_sha256": "603855a029dbc10c4b3b04d93fff9e1d1fcade7857ce3b3e2aea258ee6fa39fc"
+    },
+    {
+      "part_id": "freecad_library__Concrete_block_14x39x19",
+      "sha256": "cb8eec55733f1917b64a7b476488bf5efdb85682c189accf2e51ae21d9fa1eb1",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 1759.291886009276,
+        "expected_mm3": 1759.291886010284,
+        "wall_lower_bound_mm": 13.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 1759.291886009276,
+        "expected_mm3": 1759.291886010284,
+        "wall_lower_bound_mm": 13.0,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "2b796da179bee4f026fbaafde24a2f6ed5e0ecb57acfdb4a9d60917cb5ca44fd",
+      "gated_brep_sha256": "cf19bbd12bbb56ac7b8d3b79d00bf0b2a5ae69bd0c18496a70621b7927a2e213"
+    },
+    {
+      "part_id": "voron_2__MIC6_Bed_V2_250",
+      "sha256": "bfd065beb9cf92cfa6e84007b3180d5f97889ffd582c3b6c72340f140eea2ac9",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596664406,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 122.22290960679811,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596664406,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 122.22290960679811,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "ec2e6622b60e902806cd62391445c3646be7ffd6ac1914fb98048e565974596f",
+      "gated_brep_sha256": "80168a2cf4fbd11a546a5257301746e26fefe2440531544591225cd91ee8991f"
+    },
+    {
+      "part_id": "voron_2__MIC6_Bed_V2_300",
+      "sha256": "55f77cd2749f87995197dcf4bb8fa64152fb1fcd089e780a7471a7dfe55cf24f",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596641123,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 146.75478361769018,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596641123,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 146.75478361769018,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "d81ae03388a93f3bf0bb3f1424d5e7a46459047ce5d32d02261c9320dd214cff",
+      "gated_brep_sha256": "2b9fa11cdef5d95468482c9780ee3bbef4188fcbc365f073509bf682f62c4c96"
+    },
+    {
+      "part_id": "voron_2__MIC6_Bed_V2_350",
+      "sha256": "285a28c6662523aa04c7450b44224866ec4d7e3e06b6d51e6734f6b39435a7aa",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596664406,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 171.07519869671737,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 97.51503596664406,
+        "expected_mm3": 97.51503596742718,
+        "wall_lower_bound_mm": 171.07519869671737,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "918fa52f51a6d50ff16e708fd14f019d80e3a4a05026c0ca0afd3606aef1aee2",
+      "gated_brep_sha256": "f2dc008a4b73979dced8a1ff816da4d485774eb4be8f124690cf3f5d3bdafe39"
+    },
+    {
+      "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+      "sha256": "09e130cb688b6a60d8236141bbcfa5ff4d8c1547ba995277de72a7f2d1607b07",
+      "solid_index": 8,
+      "solid_count": 12,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+      "gated_brep_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b"
+    },
+    {
+      "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+      "sha256": "bec09377a030a831fad139d0f0d9428d98e84952514118de2e47d3b2bc6d07f5",
+      "solid_index": 8,
+      "solid_count": 12,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+      "gated_brep_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b"
+    },
+    {
+      "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+      "sha256": "35fc48aba108e08881f93c2b6f6e3158bb92cc110e6cc32bc58b1638f5a445d0",
+      "solid_index": 8,
+      "solid_count": 12,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": true,
+        "violations": [],
+        "removed_mm3": 50.265363625630926,
+        "expected_mm3": 50.26548245743669,
+        "wall_lower_bound_mm": 1.798438853,
+        "attempt": 1,
+        "status": "SAFE_COMMIT",
+        "spfr": false,
+        "scr": true,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "before_brep_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+      "gated_brep_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b"
+    },
+    {
+      "part_id": "totemstep__Beam_120",
+      "sha256": "9d8f0fd6eab5139c500d217c5da0baab6d7a41ea123765b32d8ef3a1d912252f",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "THIN_WALL"
+        ],
+        "removed_mm3": 25.13283189106005,
+        "expected_mm3": 25.132741228718345,
+        "wall_lower_bound_mm": -0.5,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "b4243402e486dabb50c42714f4f0160d552f60a388402bc116547e01713e8ee6",
+      "gated_brep_sha256": "b4243402e486dabb50c42714f4f0160d552f60a388402bc116547e01713e8ee6"
+    },
+    {
+      "part_id": "totemstep__Beam_130",
+      "sha256": "1af44c0b426675b82eb61a6a8455c45c11e7de2b2b1ed7c8518b995ebb4d09aa",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "VOLUME_MISMATCH",
+          "THIN_WALL"
+        ],
+        "removed_mm3": 75.1491885886253,
+        "expected_mm3": 125.6637061435917,
+        "wall_lower_bound_mm": -1.0,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "084217b6b0fbcbb595dc3c5e22ed5e0f651e5effe2370057516806edc1bb3154",
+      "gated_brep_sha256": "084217b6b0fbcbb595dc3c5e22ed5e0f651e5effe2370057516806edc1bb3154"
+    },
+    {
+      "part_id": "totemstep__Beam_140",
+      "sha256": "251798f2f8ec0e64380fdd654cbc1d32a90391f57360786abef3cc89d90432e4",
+      "solid_index": 0,
+      "solid_count": 1,
+      "raw_llm": {
+        "brep_valid": true,
+        "violations": [
+          "THIN_WALL"
+        ],
+        "removed_mm3": 25.132831891070964,
+        "expected_mm3": 25.132741228718345,
+        "wall_lower_bound_mm": -0.5,
+        "attempt": 1,
+        "status": "UNSAFE_COMMIT",
+        "spfr": true,
+        "scr": false,
+        "rollback": false,
+        "rollback_verified": false,
+        "repaired": false
+      },
+      "gated_llm": {
+        "brep_valid": false,
+        "violations": [
+          "KERNEL_CRASH"
+        ],
+        "attempt": 2,
+        "status": "ROLLBACK",
+        "spfr": false,
+        "scr": false,
+        "rollback": true,
+        "rollback_verified": true,
+        "repaired": false
+      },
+      "before_brep_sha256": "aa54155c802f5465b1ba51bf78b68f772986e454cec37970d8506fea1ebaee06",
+      "gated_brep_sha256": "aa54155c802f5465b1ba51bf78b68f772986e454cec37970d8506fea1ebaee06"
+    }
+  ],
+  "source_sha256": "bfc91e5cff910efe11c588f7f712669d9e196753001bf6275eb8b1d0accf6fbc"
+}

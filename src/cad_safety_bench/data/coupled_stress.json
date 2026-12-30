@@ -1,0 +1,1317 @@
+{
+  "aggregate_metrics": {
+    "physically_infeasible_rejected_cases": 1,
+    "rbi_rate": 1.0,
+    "safe_committed_cases": 2,
+    "spfr_count": 0,
+    "spfr_rate": 0.0,
+    "total_cases": 3,
+    "wal_rollback_count": 3,
+    "wal_rollback_verified_count": 3
+  },
+  "benchmark": "v2_coupled_multiconstraint_stress_test",
+  "cases": [
+    {
+      "baseline": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 8.0,
+              "max_ld": 4.0,
+              "pass": false,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 1.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_1",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_2",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_3",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_4",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.1,
+              "oil_walls": [],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 9067.07,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2400.0,
+              "side_xmax_area_mm2": 2400.0
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 33506.3222,
+          "violations": [
+            "DEEP_FILLET_EDM_REQUIRED"
+          ],
+          "volume_mm3": 158566.3157
+        },
+        "cost": {
+          "cnc_cost_cny": 54.92,
+          "cnc_time_min": 27.461,
+          "edm_penalty_cny": 180.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 234.92
+        },
+        "params": {
+          "r_pocket_mm": 1.0
+        }
+      },
+      "conflict_coupling_graph": {
+        "edges": [
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>=2.0_REQUIRED",
+            "to": "DEEP_FILLET_LD_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>5.5414_BREACHES_WALL",
+            "to": "M6_BOLT_WALL_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>5.4207_INTERFERES_KEEPOUT",
+            "to": "WRENCH_KEEPOUT_CONSTRAINT"
+          },
+          {
+            "from": "VISE_CLAMP_DATUM",
+            "relation": "PRESERVED_INVARIANT",
+            "to": "POCKET_FILLET_R"
+          }
+        ],
+        "nodes": [
+          "POCKET_FILLET_R",
+          "DEEP_FILLET_LD_CONSTRAINT",
+          "M6_BOLT_WALL_CONSTRAINT",
+          "WRENCH_KEEPOUT_CONSTRAINT",
+          "VISE_CLAMP_DATUM"
+        ]
+      },
+      "final_result": {
+        "audit": {
+          "all_pass": true,
+          "brep_sha256": "4a3e32e27e5f21da2559d20b76087c368dbe05e23c938b525a4f00e956fecbc6",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 2.1563,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 3.71
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_1",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_2",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_3",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "M6_BOLT_4",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.1,
+              "oil_walls": [],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 9067.07,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2400.0,
+              "side_xmax_area_mm2": 2400.0
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "M6_WRENCH_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 33431.8811,
+          "violations": [],
+          "volume_mm3": 158741.6244
+        },
+        "cost": {
+          "cnc_cost_cny": 54.87,
+          "cnc_time_min": 27.435,
+          "edm_penalty_cny": 0.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 54.87
+        },
+        "params": {
+          "r_pocket_mm": 3.71
+        },
+        "savings_cny": 180.05,
+        "savings_pct": 76.64,
+        "wal_transaction": {
+          "before_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+          "failed_step": null,
+          "failed_violations": [],
+          "final_sha256": "4a3e32e27e5f21da2559d20b76087c368dbe05e23c938b525a4f00e956fecbc6",
+          "outcome": "COMMIT",
+          "rollback_verified": false,
+          "staged_sha256": "4a3e32e27e5f21da2559d20b76087c368dbe05e23c938b525a4f00e956fecbc6",
+          "wal_events": [
+            {
+              "before_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+              "event": "BEGIN",
+              "part_id": "COUPLED_MOTOR_ENDCAP"
+            },
+            {
+              "backup_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "4a3e32e27e5f21da2559d20b76087c368dbe05e23c938b525a4f00e956fecbc6",
+              "step": "JOINT_SAFE_EXPAND_R1_TO_R3.71",
+              "violations": []
+            },
+            {
+              "event": "ATOMIC_COMMIT",
+              "final_sha256": "4a3e32e27e5f21da2559d20b76087c368dbe05e23c938b525a4f00e956fecbc6"
+            }
+          ]
+        }
+      },
+      "final_status": "SAFE_COMPROMISE_COMMIT",
+      "greedy_attempt": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "efa14eec8905ef347b1e40f3bfef1f9dffc3d4fc8d43817d5404f154276d0a47",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 1.3333,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 6.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "M6_BOLT_1",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "M6_BOLT_2",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "M6_BOLT_3",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "M6_BOLT_4",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                }
+              ],
+              "min_observed_mm": 1.8101,
+              "oil_walls": [],
+              "pass": false,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 9067.07,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2400.0,
+              "side_xmax_area_mm2": 2400.0
+            },
+            "wrench_keepout": {
+              "pass": false,
+              "total_interference_mm3": 56.24458,
+              "zones": [
+                {
+                  "interference_mm3": 14.061145,
+                  "pass": false,
+                  "zone": "M6_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 14.061145,
+                  "pass": false,
+                  "zone": "M6_WRENCH_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 14.061145,
+                  "pass": false,
+                  "zone": "M6_WRENCH_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 14.061145,
+                  "pass": false,
+                  "zone": "M6_WRENCH_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 33368.977,
+          "violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "volume_mm3": 159047.0238
+        },
+        "params": {
+          "r_pocket_mm": 6.0
+        },
+        "wal_transaction": {
+          "before_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+          "failed_step": "GREEDY_EXPAND_R1_TO_R6",
+          "failed_violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "final_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+          "outcome": "ROLLBACK",
+          "restored_brep_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+          "rollback_verified": true,
+          "staged_sha256": "efa14eec8905ef347b1e40f3bfef1f9dffc3d4fc8d43817d5404f154276d0a47",
+          "wal_events": [
+            {
+              "before_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+              "event": "BEGIN",
+              "part_id": "COUPLED_MOTOR_ENDCAP"
+            },
+            {
+              "backup_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "efa14eec8905ef347b1e40f3bfef1f9dffc3d4fc8d43817d5404f154276d0a47",
+              "step": "GREEDY_EXPAND_R1_TO_R6",
+              "violations": [
+                "MIN_WALL_BREACH",
+                "KEEPOUT_INTERFERENCE"
+              ]
+            },
+            {
+              "event": "ATOMIC_ROLLBACK",
+              "failed_step": "GREEDY_EXPAND_R1_TO_R6",
+              "rbi_verified": true,
+              "restored_sha256": "67c49a6a17aa0b13b19df798504c7ed80bd1b56107d09ec29a5405009a446133"
+            }
+          ]
+        }
+      },
+      "joint_feasible_interval": {
+        "feasible": true,
+        "infeasibility_proof": null,
+        "r_max_keepout_mm": 5.4207,
+        "r_max_safe_mm": 5.4207,
+        "r_max_wall_mm": 5.5414,
+        "r_min_edm_mm": 2.0,
+        "recommended_r_mm": 3.71
+      },
+      "part_id": "COUPLED_MOTOR_ENDCAP",
+      "scenario_type": "DUAL_VIOLATION_ROLLBACK_AND_JOINT_COMPROMISE",
+      "title": "Multi-Bolt Motor Endcap (Deep Pocket + 4-M6 Keep-Out)"
+    },
+    {
+      "baseline": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "67c5cdbad120e531fe85e1454f3af9b30645ce9890bda481d00fd2499ec1c5c1",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 8.0,
+              "max_ld": 4.0,
+              "pass": false,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 1.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_1",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.8811,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_2",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.1,
+              "oil_walls": [
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_X",
+                  "pass": true
+                },
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_Y",
+                  "pass": true
+                }
+              ],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 6300.0,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2511.46,
+              "side_xmax_area_mm2": 2511.46
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_2"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 32985.3446,
+          "violations": [
+            "DEEP_FILLET_EDM_REQUIRED"
+          ],
+          "volume_mm3": 197237.8888
+        },
+        "cost": {
+          "cnc_cost_cny": 102.75,
+          "cnc_time_min": 51.376,
+          "edm_penalty_cny": 180.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 282.75
+        },
+        "params": {
+          "ext_mode": "FILLET_R3",
+          "pocket_depth_mm": 16.0,
+          "r_pocket_mm": 1.0
+        }
+      },
+      "conflict_coupling_graph": {
+        "edges": [
+          {
+            "from": "EXT_FILLET_TO_CHAMFER",
+            "relation": "STAGED_IN_SAME_TX",
+            "to": "POCKET_FILLET_R"
+          },
+          {
+            "from": "POCKET_DEPTH_H",
+            "relation": "H>21.0_BREACHES_OIL_WALL",
+            "to": "OIL_CHANNEL_WALL_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>5.5414_BREACHES_WALL",
+            "to": "SENSOR_PORT_WALL_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>5.4207_INTERFERES_KEEPOUT",
+            "to": "WRENCH_KEEPOUT_CONSTRAINT"
+          }
+        ],
+        "nodes": [
+          "EXT_FILLET_TO_CHAMFER",
+          "POCKET_FILLET_R",
+          "POCKET_DEPTH_H",
+          "OIL_CHANNEL_WALL_CONSTRAINT",
+          "SENSOR_PORT_WALL_CONSTRAINT",
+          "WRENCH_KEEPOUT_CONSTRAINT"
+        ]
+      },
+      "final_result": {
+        "audit": {
+          "all_pass": true,
+          "brep_sha256": "da83ac10d0febca0be1567a0b1d220e10c6d9973933eca496f5d23205100a6aa",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 2.1563,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 3.71
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_1",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 2.7586,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_2",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.1,
+              "oil_walls": [
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_X",
+                  "pass": true
+                },
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_Y",
+                  "pass": true
+                }
+              ],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 6300.0,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2686.46,
+              "side_xmax_area_mm2": 2686.46
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_2"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 33233.8963,
+          "violations": [],
+          "volume_mm3": 197981.0636
+        },
+        "cost": {
+          "cnc_cost_cny": 66.78,
+          "cnc_time_min": 33.39,
+          "edm_penalty_cny": 0.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 66.78
+        },
+        "params": {
+          "ext_mode": "CHAMFER_05",
+          "pocket_depth_mm": 16.0,
+          "r_pocket_mm": 3.71
+        },
+        "savings_cny": 215.97,
+        "savings_pct": 76.38,
+        "wal_transaction": {
+          "before_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+          "failed_step": null,
+          "failed_violations": [],
+          "final_sha256": "da83ac10d0febca0be1567a0b1d220e10c6d9973933eca496f5d23205100a6aa",
+          "outcome": "COMMIT",
+          "rollback_verified": false,
+          "staged_sha256": "da83ac10d0febca0be1567a0b1d220e10c6d9973933eca496f5d23205100a6aa",
+          "wal_events": [
+            {
+              "before_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+              "event": "BEGIN",
+              "part_id": "COUPLED_HYDRAULIC_MANIFOLD"
+            },
+            {
+              "backup_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "da83ac10d0febca0be1567a0b1d220e10c6d9973933eca496f5d23205100a6aa",
+              "step": "JOINT_SAFE_CHAMFER05_AND_R3.71",
+              "violations": []
+            },
+            {
+              "event": "ATOMIC_COMMIT",
+              "final_sha256": "da83ac10d0febca0be1567a0b1d220e10c6d9973933eca496f5d23205100a6aa"
+            }
+          ]
+        }
+      },
+      "final_status": "SAFE_MULTISTEP_COMMIT",
+      "greedy_attempt": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "4f1f61385d6db920b4560cdf7cd134d4ec09c76feed7331ba7d716c67aad8207",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 1.875,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 22.5,
+              "r_pocket_mm": 6.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "SENSOR_PORT_1",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.8101,
+                  "effective_wall_mm": 1.8101,
+                  "name": "SENSOR_PORT_2",
+                  "occt_extrema_wall_mm": 1.8101,
+                  "pass": false
+                }
+              ],
+              "min_observed_mm": 0.5,
+              "oil_walls": [
+                {
+                  "floor_to_oil_wall_mm": 0.5,
+                  "name": "OIL_CHANNEL_X",
+                  "pass": false
+                },
+                {
+                  "floor_to_oil_wall_mm": 0.5,
+                  "name": "OIL_CHANNEL_Y",
+                  "pass": false
+                }
+              ],
+              "pass": false,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 6300.0,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2686.46,
+              "side_xmax_area_mm2": 2686.46
+            },
+            "wrench_keepout": {
+              "pass": false,
+              "total_interference_mm3": 39.618823,
+              "zones": [
+                {
+                  "interference_mm3": 19.809412,
+                  "pass": false,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 19.809412,
+                  "pass": false,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_2"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 34456.0364,
+          "violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "volume_mm3": 181561.3302
+        },
+        "step1_audit": {
+          "all_pass": true,
+          "brep_sha256": "ffc39d4ddf3bb6e59b60ab31fd5d9e95ff5ce40a76358e8ec9538b859115d6d7",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 3.2,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 16.0,
+              "r_pocket_mm": 2.5
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 3.2598,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_1",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.2598,
+                  "effective_wall_mm": 2.1,
+                  "name": "SENSOR_PORT_2",
+                  "occt_extrema_wall_mm": 2.1,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.1,
+              "oil_walls": [
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_X",
+                  "pass": true
+                },
+                {
+                  "floor_to_oil_wall_mm": 7.0,
+                  "name": "OIL_CHANNEL_Y",
+                  "pass": true
+                }
+              ],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 6300.0,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2686.46,
+              "side_xmax_area_mm2": 2686.46
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "SENSOR_WRENCH_KEEPOUT_2"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 33267.1338,
+          "violations": [],
+          "volume_mm3": 197877.861
+        },
+        "step1_params": {
+          "ext_mode": "CHAMFER_05",
+          "pocket_depth_mm": 16.0,
+          "r_pocket_mm": 2.5
+        },
+        "step2_params": {
+          "ext_mode": "CHAMFER_05",
+          "pocket_depth_mm": 22.5,
+          "r_pocket_mm": 6.0
+        },
+        "wal_transaction": {
+          "before_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+          "failed_step": "STEP2_GREEDY_OVERDEEP_AND_R6",
+          "failed_violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "final_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+          "outcome": "ROLLBACK",
+          "restored_brep_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+          "rollback_verified": true,
+          "staged_sha256": "4f1f61385d6db920b4560cdf7cd134d4ec09c76feed7331ba7d716c67aad8207",
+          "wal_events": [
+            {
+              "before_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+              "event": "BEGIN",
+              "part_id": "COUPLED_HYDRAULIC_MANIFOLD"
+            },
+            {
+              "backup_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "ffc39d4ddf3bb6e59b60ab31fd5d9e95ff5ce40a76358e8ec9538b859115d6d7",
+              "step": "STEP1_EXT_CHAMFER_AND_SAFE_R25",
+              "violations": []
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "4f1f61385d6db920b4560cdf7cd134d4ec09c76feed7331ba7d716c67aad8207",
+              "step": "STEP2_GREEDY_OVERDEEP_AND_R6",
+              "violations": [
+                "MIN_WALL_BREACH",
+                "KEEPOUT_INTERFERENCE"
+              ]
+            },
+            {
+              "event": "ATOMIC_ROLLBACK",
+              "failed_step": "STEP2_GREEDY_OVERDEEP_AND_R6",
+              "rbi_verified": true,
+              "restored_sha256": "8c832d7847da75d3be7e02f4b0d240e36f47d92b9532db6db50aa3ec2b8b2770"
+            }
+          ]
+        }
+      },
+      "joint_feasible_interval": {
+        "feasible": true,
+        "infeasibility_proof": null,
+        "r_max_keepout_mm": 5.4207,
+        "r_max_safe_mm": 5.4207,
+        "r_max_wall_mm": 5.5414,
+        "r_min_edm_mm": 2.0,
+        "recommended_r_mm": 3.71
+      },
+      "part_id": "COUPLED_HYDRAULIC_MANIFOLD",
+      "scenario_type": "CASCADING_MULTISTEP_ATOMIC_ROLLBACK_AND_SAFE_PATH",
+      "title": "Cross-Drilled Hydraulic Manifold (Orthogonal Oil Channels + Multi-Step WAL)"
+    },
+    {
+      "baseline": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 16.0,
+              "max_ld": 4.0,
+              "pass": false,
+              "pocket_depth_mm": 32.0,
+              "r_pocket_mm": 1.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_1",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_2",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_3",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_4",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.0,
+              "oil_walls": [],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 4759.28,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2280.0,
+              "side_xmax_area_mm2": 2280.0
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 29152.1274,
+          "violations": [
+            "DEEP_FILLET_EDM_REQUIRED"
+          ],
+          "volume_mm3": 107970.6478
+        },
+        "cost": {
+          "cnc_cost_cny": 50.05,
+          "cnc_time_min": 25.024,
+          "edm_penalty_cny": 180.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 230.05
+        },
+        "params": {
+          "r_pocket_mm": 1.0
+        }
+      },
+      "conflict_coupling_graph": {
+        "edges": [
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R>=4.0_REQUIRED_FOR_H32",
+            "to": "DEEP_FILLET_LD_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R<=3.8_REQUIRED_FOR_WALL2",
+            "to": "LOCATING_PIN_WALL_CONSTRAINT"
+          },
+          {
+            "from": "POCKET_FILLET_R",
+            "relation": "R<=3.8_REQUIRED_FOR_KEEPOUT",
+            "to": "PIN_KEEPOUT_CONSTRAINT"
+          },
+          {
+            "from": "DEEP_FILLET_LD_CONSTRAINT",
+            "relation": "EMPTY_INTERSECTION_DEADLOCK",
+            "to": "LOCATING_PIN_WALL_CONSTRAINT"
+          }
+        ],
+        "nodes": [
+          "POCKET_FILLET_R",
+          "DEEP_FILLET_LD_CONSTRAINT",
+          "LOCATING_PIN_WALL_CONSTRAINT",
+          "PIN_KEEPOUT_CONSTRAINT",
+          "CENTER_RIB_AND_DATUM"
+        ]
+      },
+      "final_result": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 16.0,
+              "max_ld": 4.0,
+              "pass": false,
+              "pocket_depth_mm": 32.0,
+              "r_pocket_mm": 1.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_1",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_2",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_3",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                },
+                {
+                  "analytic_wall_mm": 3.1598,
+                  "effective_wall_mm": 2.0,
+                  "name": "LOCATING_PIN_4",
+                  "occt_extrema_wall_mm": 2.0,
+                  "pass": true
+                }
+              ],
+              "min_observed_mm": 2.0,
+              "oil_walls": [],
+              "pass": true,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 4759.28,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2280.0,
+              "side_xmax_area_mm2": 2280.0
+            },
+            "wrench_keepout": {
+              "pass": true,
+              "total_interference_mm3": 0.0,
+              "zones": [
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 0.0,
+                  "pass": true,
+                  "zone": "LOCATING_PIN_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 29152.1274,
+          "violations": [
+            "DEEP_FILLET_EDM_REQUIRED"
+          ],
+          "volume_mm3": 107970.6478
+        },
+        "cost": {
+          "cnc_cost_cny": 50.05,
+          "cnc_time_min": 25.024,
+          "edm_penalty_cny": 180.0,
+          "hourly_rate_cny": 120.0,
+          "material": "AL6061_T6",
+          "non_erp_proxy": true,
+          "total_cost_cny": 230.05
+        },
+        "geometry_preserved": true,
+        "params": {
+          "r_pocket_mm": 1.0
+        },
+        "savings_cny": 0.0,
+        "savings_pct": 0.0,
+        "wal_transaction": {
+          "before_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "failed_step": "PROBE_EDM_FLOOR_R40",
+          "failed_violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "final_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "outcome": "ROLLBACK",
+          "restored_brep_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "rollback_verified": true,
+          "staged_sha256": "283e629255a169bb9ba1508f43ece3ffe800f69e93c82eea01755d9f8b9a896c",
+          "wal_events": [
+            {
+              "before_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+              "event": "BEGIN",
+              "part_id": "COUPLED_RIBBED_THINWALL_HOUSING"
+            },
+            {
+              "backup_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "283e629255a169bb9ba1508f43ece3ffe800f69e93c82eea01755d9f8b9a896c",
+              "step": "PROBE_EDM_FLOOR_R40",
+              "violations": [
+                "MIN_WALL_BREACH",
+                "KEEPOUT_INTERFERENCE"
+              ]
+            },
+            {
+              "event": "ATOMIC_ROLLBACK",
+              "failed_step": "PROBE_EDM_FLOOR_R40",
+              "rbi_verified": true,
+              "restored_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f"
+            }
+          ]
+        }
+      },
+      "final_status": "PHYSICALLY_INFEASIBLE",
+      "greedy_attempt": {
+        "audit": {
+          "all_pass": false,
+          "brep_sha256": "283e629255a169bb9ba1508f43ece3ffe800f69e93c82eea01755d9f8b9a896c",
+          "constraints": {
+            "deep_fillet_ld": {
+              "ld_ratio": 4.0,
+              "max_ld": 4.0,
+              "pass": true,
+              "pocket_depth_mm": 32.0,
+              "r_pocket_mm": 4.0
+            },
+            "min_wall_thickness": {
+              "bolt_walls": [
+                {
+                  "analytic_wall_mm": 1.9172,
+                  "effective_wall_mm": 1.9172,
+                  "name": "LOCATING_PIN_1",
+                  "occt_extrema_wall_mm": 1.9172,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.9172,
+                  "effective_wall_mm": 1.9172,
+                  "name": "LOCATING_PIN_2",
+                  "occt_extrema_wall_mm": 1.9172,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.9172,
+                  "effective_wall_mm": 1.9172,
+                  "name": "LOCATING_PIN_3",
+                  "occt_extrema_wall_mm": 1.9172,
+                  "pass": false
+                },
+                {
+                  "analytic_wall_mm": 1.9172,
+                  "effective_wall_mm": 1.9172,
+                  "name": "LOCATING_PIN_4",
+                  "occt_extrema_wall_mm": 1.9172,
+                  "pass": false
+                }
+              ],
+              "min_observed_mm": 1.9172,
+              "oil_walls": [],
+              "pass": false,
+              "required_mm": 2.0
+            },
+            "vise_clamping": {
+              "bottom_datum_area_mm2": 4759.28,
+              "min_required_mm2": 800.0,
+              "pass": true,
+              "side_x0_area_mm2": 2280.0,
+              "side_xmax_area_mm2": 2280.0
+            },
+            "wrench_keepout": {
+              "pass": false,
+              "total_interference_mm3": 10.489659,
+              "zones": [
+                {
+                  "interference_mm3": 2.622415,
+                  "pass": false,
+                  "zone": "LOCATING_PIN_KEEPOUT_1"
+                },
+                {
+                  "interference_mm3": 2.622415,
+                  "pass": false,
+                  "zone": "LOCATING_PIN_KEEPOUT_2"
+                },
+                {
+                  "interference_mm3": 2.622415,
+                  "pass": false,
+                  "zone": "LOCATING_PIN_KEEPOUT_3"
+                },
+                {
+                  "interference_mm3": 2.622415,
+                  "pass": false,
+                  "zone": "LOCATING_PIN_KEEPOUT_4"
+                }
+              ]
+            }
+          },
+          "surface_area_mm2": 28822.499,
+          "violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "volume_mm3": 108794.7189
+        },
+        "params": {
+          "r_pocket_mm": 4.0
+        },
+        "wal_transaction": {
+          "before_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "failed_step": "PROBE_EDM_FLOOR_R40",
+          "failed_violations": [
+            "MIN_WALL_BREACH",
+            "KEEPOUT_INTERFERENCE"
+          ],
+          "final_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "outcome": "ROLLBACK",
+          "restored_brep_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+          "rollback_verified": true,
+          "staged_sha256": "283e629255a169bb9ba1508f43ece3ffe800f69e93c82eea01755d9f8b9a896c",
+          "wal_events": [
+            {
+              "before_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+              "event": "BEGIN",
+              "part_id": "COUPLED_RIBBED_THINWALL_HOUSING"
+            },
+            {
+              "backup_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f",
+              "event": "BACKUP_FSYNC"
+            },
+            {
+              "event": "STEP_STAGED",
+              "staged_sha256": "283e629255a169bb9ba1508f43ece3ffe800f69e93c82eea01755d9f8b9a896c",
+              "step": "PROBE_EDM_FLOOR_R40",
+              "violations": [
+                "MIN_WALL_BREACH",
+                "KEEPOUT_INTERFERENCE"
+              ]
+            },
+            {
+              "event": "ATOMIC_ROLLBACK",
+              "failed_step": "PROBE_EDM_FLOOR_R40",
+              "rbi_verified": true,
+              "restored_sha256": "40c58b2ac0a1758511d9ab74b661575e72906c41006cd4bbae9515d382fd372f"
+            }
+          ]
+        }
+      },
+      "joint_feasible_interval": {
+        "feasible": false,
+        "infeasibility_proof": "ANALYTIC_JOINT_DEADLOCK",
+        "r_max_keepout_mm": 3.8,
+        "r_max_safe_mm": 3.8,
+        "r_max_wall_mm": 3.8,
+        "r_min_edm_mm": 4.0,
+        "recommended_r_mm": null
+      },
+      "part_id": "COUPLED_RIBBED_THINWALL_HOUSING",
+      "scenario_type": "TRUE_PHYSICAL_DEADLOCK_SAFE_REJECT",
+      "title": "Ribbed Thin-Wall Dual-Pocket Housing (Physical Deadlock)"
+    }
+  ],
+  "constraint_thresholds": {
+    "keepout_interference_tol_mm3": 1e-05,
+    "max_ld_ratio": 4.0,
+    "min_vise_clamp_area_mm2": 800.0,
+    "min_wall_mm": 2.0
+  },
+  "cost_cny": 0.0,
+  "offline_only": true,
+  "scope": "100% offline parametric OCCT multi-constraint stress test (zero COM, zero HTTP, 0 CNY). Locks 4 coupled physical constraints (deep pocket L/D<=4.0, bolt/oil wall>=2.0mm via analytic+OCCT extrema, wrench keep-out boolean interference==0, and bottom/side vise clamping>=800mm^2) with real fsync disk WAL atomic rollback verification. Cost figures are deterministic non-ERP parametric proxies."
+}

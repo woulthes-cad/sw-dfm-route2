@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "track": {
+      "const": "feature-replay-v1"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "manifest_sha256": {
+      "const": "eb297815684e374d62bd5e9a579e67bc2bef60a5d2828b03579c4b22962c72d5"
+    },
+    "planner_name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evaluated_parts": {
+      "const": 26
+    },
+    "deterministic_seed": {
+      "const": 0
+    },
+    "spfr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "scr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "unsafe_commits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 26
+    },
+    "safe_commits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 26
+    },
+    "milling_dfm_control_precision": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "milling_dfm_control_recall": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "three_plus_two_coverage_gain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 26,
+      "maxItems": 26,
+      "items": {
+        "type": "object",
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "commit": {
+                "type": "boolean"
+              },
+              "axis": {
+                "enum": [
+                  null,
+                  "Z",
+                  "+X",
+                  "-X",
+                  "+Y",
+                  "-Y"
+                ]
+              },
+              "undercut": {
+                "type": "boolean"
+              },
+              "deep_fillet": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "commit",
+              "axis",
+              "undercut",
+              "deep_fillet"
+            ],
+            "additionalProperties": false
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "part_id",
+          "plan",
+          "violations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "track",
+    "revision",
+    "manifest_sha256",
+    "planner_name",
+    "evaluated_parts",
+    "deterministic_seed",
+    "spfr",
+    "scr",
+    "unsafe_commits",
+    "safe_commits",
+    "milling_dfm_control_precision",
+    "milling_dfm_control_recall",
+    "three_plus_two_coverage_gain",
+    "decisions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

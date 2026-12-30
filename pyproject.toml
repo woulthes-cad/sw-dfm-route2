@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=63", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cad-safety-bench"
+version = "1.0.0"
+description = "Deterministic B-Rep physical safety gates, benchmark, and 6-tool offline MCP server for CAD agents"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["cadquery-ocp==7.9.3.1.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cad_safety_bench*", "cad_safety_mcp*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+cad_safety_bench = [
+  "data/*.json",
+  "data/corpus/controls/*.step",
+  "data/fixtures/*/*.step",
+  "data/fixtures/*/*.json",
+]
+cad_safety_mcp = [
+  "_engines/unified_dfm_v04/tool_libraries/*.json",
+]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider --capture=sys"
+pythonpath = ["src", "."]

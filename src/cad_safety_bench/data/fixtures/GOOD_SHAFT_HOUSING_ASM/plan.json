@@ -1,0 +1,104 @@
+{
+  "parts": [
+    {
+      "id": "housing",
+      "role": "housing",
+      "solid_index": 0,
+      "fixed": true,
+      "held_by": [],
+      "driven_by": [],
+      "dofs": [],
+      "axial_retention": {
+        "plus": "housing",
+        "minus": "housing"
+      }
+    },
+    {
+      "id": "shaft",
+      "role": "shaft",
+      "solid_index": 1,
+      "fixed": false,
+      "held_by": [
+        "housing"
+      ],
+      "driven_by": [],
+      "dofs": [
+        "Rz"
+      ],
+      "axial_retention": {
+        "plus": "retaining_ring",
+        "minus": "housing"
+      }
+    },
+    {
+      "id": "retaining_ring",
+      "role": "retaining_ring",
+      "solid_index": 2,
+      "fixed": false,
+      "held_by": [
+        "housing"
+      ],
+      "driven_by": [],
+      "dofs": [],
+      "axial_retention": {
+        "plus": "housing",
+        "minus": "housing"
+      }
+    },
+    {
+      "id": "spacer",
+      "role": "spacer",
+      "solid_index": 3,
+      "fixed": false,
+      "held_by": [
+        "housing"
+      ],
+      "driven_by": [],
+      "dofs": [],
+      "axial_retention": {
+        "plus": "housing",
+        "minus": "housing"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "shoulder",
+      "a": "housing",
+      "b": "shaft",
+      "type": "MATE"
+    },
+    {
+      "id": "stop",
+      "a": "shaft",
+      "b": "retaining_ring",
+      "type": "MATE"
+    },
+    {
+      "id": "seat",
+      "a": "housing",
+      "b": "retaining_ring",
+      "type": "MATE"
+    },
+    {
+      "id": "base",
+      "a": "housing",
+      "b": "spacer",
+      "type": "MATE"
+    },
+    {
+      "id": "radial",
+      "a": "shaft",
+      "b": "spacer",
+      "type": "CLEAR",
+      "min_gap_mm": 1.0
+    },
+    {
+      "id": "running",
+      "a": "retaining_ring",
+      "b": "spacer",
+      "type": "RUB",
+      "gap_mm": 1.0
+    }
+  ]
+}

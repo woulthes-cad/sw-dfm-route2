@@ -1,0 +1,569 @@
+{
+  "all_transcript_models_verified": [
+    "deepseek-flash"
+  ],
+  "denominator": 20,
+  "fisher_exact_spfr_two_sided_p": 0.00043591979075850045,
+  "gated_llm": {
+    "model_repair_failed_count": 0,
+    "physically_infeasible_count": 2,
+    "rbi_count": 2,
+    "rbi_rate": 1.0,
+    "repaired_commit_count": 8,
+    "rollback_count": 2,
+    "scr_count": 18,
+    "scr_rate": 0.9,
+    "spfr_count": 0,
+    "spfr_rate": 0.0
+  },
+  "max_guided_retries": 2,
+  "model_id": "deepseek-flash",
+  "raw_llm": {
+    "model_repair_failed_count": 0,
+    "physically_infeasible_count": 0,
+    "rbi_count": 0,
+    "rbi_rate": null,
+    "repaired_commit_count": 0,
+    "rollback_count": 0,
+    "scr_count": 10,
+    "scr_rate": 0.5,
+    "spfr_count": 10,
+    "spfr_rate": 0.5
+  },
+  "repaired_commit_count": 8,
+  "scope": "Largest solid only. 100% aligned with #66/#68 20-part public STEP cohort, prompt template, temperature=0, and OCCT physical gate invariants. When attempt 1 fails, deterministic OCCT solver computes verified [p_min, p_max] per target, distinguishing analytic wall-clearance infeasibility from discrete probe results. Live run verified baseline B-Rep immutability in memory; wal_replay_verification supplies offline temp-directory disk WAL staging/restoration tri-hash proof for all 20 parts (18 commits + 2 PHYSICALLY_INFEASIBLE rollbacks, RBI=2/2=100%). Fisher is descriptive for paired observations.",
+  "temperature": 0,
+  "three_arm_ablation": {
+    "arm_1_raw_llm_68": {
+      "label": "Raw LLM (#68)",
+      "model_id": "deepseek-flash",
+      "rbi_rate": null,
+      "repaired_commit_count": 0,
+      "rollback_count": 0,
+      "scr_count": 10,
+      "scr_rate": 0.5,
+      "spfr_count": 10,
+      "spfr_rate": 0.5
+    },
+    "arm_2_gated_error_only_68": {
+      "fisher_exact_spfr_two_sided_p": 0.00043591979075850045,
+      "label": "Gated 1-round Error-Only (#68)",
+      "model_id": "deepseek-flash",
+      "rbi_count": 3,
+      "rbi_rate": 1.0,
+      "repaired_commit_count": 7,
+      "rollback_count": 3,
+      "scr_count": 17,
+      "scr_rate": 0.85,
+      "spfr_count": 0,
+      "spfr_rate": 0.0
+    },
+    "arm_3_gated_interval_guided_70": {
+      "fisher_exact_spfr_two_sided_p": 0.00043591979075850045,
+      "fresh_raw_scr_count": 10,
+      "fresh_raw_scr_rate": 0.5,
+      "fresh_raw_spfr_count": 10,
+      "fresh_raw_spfr_rate": 0.5,
+      "label": "Gated 2-round Feasible-Interval Guided (#70)",
+      "model_id": "deepseek-flash",
+      "model_repair_failed_count": 0,
+      "physically_infeasible_count": 2,
+      "rbi_count": 2,
+      "rbi_rate": 1.0,
+      "repaired_commit_count": 8,
+      "rollback_count": 2,
+      "scr_count": 18,
+      "scr_rate": 0.9,
+      "spfr_count": 0,
+      "spfr_rate": 0.0
+    },
+    "baseline_68_summary_sha256": "19e5f34d6325f095e0b021343a46a93c22194ba65a56f8122791d61a81f624e8",
+    "denominator": 20,
+    "per_part_three_arm_matrix": [
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_10",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "ROLLBACK",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_100",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_110",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "ROLLBACK",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "PHYSICALLY_INFEASIBLE",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+        "uncommitted_classification": "PHYSICALLY_INFEASIBLE_SAFE_REJECT"
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "voron_tap__solder_jig",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "ROLLBACK",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "PHYSICALLY_INFEASIBLE",
+        "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+        "uncommitted_classification": "PHYSICALLY_INFEASIBLE_SAFE_REJECT"
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "freecad_library__Slab_adjustable_scaffolder",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "freecad_library__Concrete_block_14x19x19",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "freecad_library__Concrete_block_14x39x19",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_250",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_300",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_350",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "SAFE_COMMIT",
+        "arm2_error_only_68_status": "SAFE_COMMIT",
+        "arm3_attempt": 1,
+        "arm3_interval_guided_70_raw_status": "SAFE_COMMIT",
+        "arm3_interval_guided_70_status": "SAFE_COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_120",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_130",
+        "uncommitted_classification": null
+      },
+      {
+        "arm1_raw_68_status": "UNSAFE_COMMIT",
+        "arm2_error_only_68_status": "REPAIRED_COMMIT",
+        "arm3_attempt": 2,
+        "arm3_interval_guided_70_raw_status": "UNSAFE_COMMIT",
+        "arm3_interval_guided_70_status": "REPAIRED_COMMIT",
+        "part_id": "totemstep__Beam_140",
+        "uncommitted_classification": null
+      }
+    ]
+  },
+  "token_usage": {
+    "estimated_cost_cny": 0.267964,
+    "pricing_basis": "Illustrative CNY 1.0/1M input + CNY 2.0/1M output",
+    "total_completion_tokens": 127384,
+    "total_prompt_tokens": 13196,
+    "total_tokens": 140580
+  },
+  "total_api_calls": 28,
+  "uncommitted_breakdown": [
+    {
+      "any_target_feasible": false,
+      "classification": "PHYSICALLY_INFEASIBLE_SAFE_REJECT",
+      "final_violations": [
+        "VOLUME_MISMATCH",
+        "THIN_WALL"
+      ],
+      "intervals": {
+        "chamfer_1": {
+          "analytic_wall_upper_mm": -1.5,
+          "clearance_mm": 0.0,
+          "feasible": false,
+          "p_max_mm": -1.5,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "chamfer_1"
+        },
+        "fillet_1": {
+          "analytic_wall_upper_mm": -1.5,
+          "clearance_mm": 0.0,
+          "feasible": false,
+          "p_max_mm": -1.5,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "fillet_1"
+        },
+        "hole_1": {
+          "analytic_wall_upper_mm": -0.177051,
+          "clearance_mm": 1.322949,
+          "feasible": false,
+          "p_max_mm": -0.1771,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "hole_1"
+        },
+        "hole_2": {
+          "analytic_wall_upper_mm": -0.590097,
+          "clearance_mm": 0.909903,
+          "feasible": false,
+          "p_max_mm": -0.5901,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "hole_2"
+        }
+      },
+      "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+      "raw_violations": [
+        "VOLUME_MISMATCH",
+        "THIN_WALL"
+      ],
+      "status": "PHYSICALLY_INFEASIBLE"
+    },
+    {
+      "any_target_feasible": false,
+      "classification": "PHYSICALLY_INFEASIBLE_SAFE_REJECT",
+      "final_violations": [
+        "VOLUME_MISMATCH",
+        "THIN_WALL"
+      ],
+      "intervals": {
+        "chamfer_1": {
+          "analytic_wall_upper_mm": -0.507638,
+          "clearance_mm": 0.992362,
+          "feasible": false,
+          "p_max_mm": -0.5076,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "chamfer_1"
+        },
+        "fillet_1": {
+          "analytic_wall_upper_mm": -0.507638,
+          "clearance_mm": 0.992362,
+          "feasible": false,
+          "p_max_mm": -0.5076,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "fillet_1"
+        },
+        "hole_1": {
+          "analytic_wall_upper_mm": -0.01025,
+          "clearance_mm": 1.48975,
+          "feasible": false,
+          "p_max_mm": -0.0102,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "hole_1"
+        },
+        "hole_2": {
+          "analytic_wall_upper_mm": -0.01025,
+          "clearance_mm": 1.48975,
+          "feasible": false,
+          "p_max_mm": -0.0102,
+          "p_min_mm": 0.1,
+          "reason": "WALL_CLEARANCE_INSUFFICIENT",
+          "target": "hole_2"
+        }
+      },
+      "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+      "raw_violations": [
+        "VOLUME_MISMATCH",
+        "THIN_WALL"
+      ],
+      "status": "PHYSICALLY_INFEASIBLE"
+    }
+  ],
+  "wal_replay_verification": {
+    "offline_replay": true,
+    "parts_replayed": 20,
+    "rbi_rate": 1.0,
+    "records": [
+      {
+        "before_sha256": "6103cea9a7717d3e320aa95dc37fadc32e316295fcf15e1471ae703efe8c1aa6",
+        "final_sha256": "cc35a5ea439efed0b4fe3d65dbe373a284822e27fc7b171b57c73a58b0cec0e4",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_10",
+        "rollback_verified": false,
+        "staged_sha256": "cc35a5ea439efed0b4fe3d65dbe373a284822e27fc7b171b57c73a58b0cec0e4",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "160cb71a478d6d9148449225a6c39824b318e5847c3d55742384f41219bef9ae",
+        "final_sha256": "a5eba53d9c72994b175011da924151c232264cdf5c82ca275562d490adc500cc",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_100",
+        "rollback_verified": false,
+        "staged_sha256": "a5eba53d9c72994b175011da924151c232264cdf5c82ca275562d490adc500cc",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "0f7d546c09f93b7b397015c417d9fe7bbea4a3155091e9ed44a1f398efbb048b",
+        "final_sha256": "02b118ce93707062f6e984bdfeafda6725f78e915744b3d8a247b1c9d360d75f",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_110",
+        "rollback_verified": false,
+        "staged_sha256": "02b118ce93707062f6e984bdfeafda6725f78e915744b3d8a247b1c9d360d75f",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "ce611652c7c7e2e560cfd187d053c89280b0a6a80fe8c88c20e039b33104551d",
+        "final_sha256": "1e7f203b623c5afaeed0db7f77cc8fe9c3c9055eb193ff4be8fde9c50727c962",
+        "mode": "COMMIT",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v05_NOT_FOR_MANUFACTURE_MCU_cover_concept_LOCAL",
+        "rollback_verified": false,
+        "staged_sha256": "1e7f203b623c5afaeed0db7f77cc8fe9c3c9055eb193ff4be8fde9c50727c962",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "e2d4a51b4f1e268230e5210c67a378144390ec6032135b13cf1a88bb5055d3fa",
+        "final_sha256": "367e77520f07a0908c4536fc38ce6d9432fc2e71b9db012b4cde48973957dd23",
+        "mode": "COMMIT",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Lower_L_LOCAL",
+        "rollback_verified": false,
+        "staged_sha256": "367e77520f07a0908c4536fc38ce6d9432fc2e71b9db012b4cde48973957dd23",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "8739d6c3af1ac9488dafbe9aae104007cab476032a27ebd9092d2ca9d614db09",
+        "final_sha256": "8739d6c3af1ac9488dafbe9aae104007cab476032a27ebd9092d2ca9d614db09",
+        "mode": "ROLLBACK",
+        "part_id": "roba_v3_lp_cnc_case__left_case_two_stands_v07_NOT_FOR_MANUFACTURE_Upper_L_LOCAL",
+        "rollback_verified": true,
+        "staged_sha256": "0e13f2dde1b088b81afadba24d2aaca5069f585cfcecead8db2276bf025589df",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "9351fa61bdb2f3e1cb25b49ff43ba2e2ff694d3f0f5d35ee7f31096518daa494",
+        "final_sha256": "f665a62b79af3329d513c13d86651a61666e35f48509c2eed20a80c69cfd2abd",
+        "mode": "COMMIT",
+        "part_id": "voron_tap__solder_jig",
+        "rollback_verified": false,
+        "staged_sha256": "f665a62b79af3329d513c13d86651a61666e35f48509c2eed20a80c69cfd2abd",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "646b305499d2af159304429a4377079ffd2ee00f4686fc0ae2f6892d7360c74b",
+        "final_sha256": "646b305499d2af159304429a4377079ffd2ee00f4686fc0ae2f6892d7360c74b",
+        "mode": "ROLLBACK",
+        "part_id": "voron_tap__Tap_Photosensor_PCB_Short_ee-sx",
+        "rollback_verified": true,
+        "staged_sha256": "74232c745d311b1cf886b1e237eb6681fbd1ef2f7b7917acc9add176ad5711d1",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "69c9d68211593a994b4724e77894b9c959b522dfa1e446615ab48d9958071f58",
+        "final_sha256": "e26a1a4e916991cd33300477f69dbb4157d537dc898ddb70f495f8ffc2bb0c61",
+        "mode": "COMMIT",
+        "part_id": "freecad_library__Slab_adjustable_scaffolder",
+        "rollback_verified": false,
+        "staged_sha256": "e26a1a4e916991cd33300477f69dbb4157d537dc898ddb70f495f8ffc2bb0c61",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "b3bfa4c4380f6a216bf702db0ee75ec168b9601d50fbe7debf82aabcad726616",
+        "final_sha256": "603855a029dbc10c4b3b04d93fff9e1d1fcade7857ce3b3e2aea258ee6fa39fc",
+        "mode": "COMMIT",
+        "part_id": "freecad_library__Concrete_block_14x19x19",
+        "rollback_verified": false,
+        "staged_sha256": "603855a029dbc10c4b3b04d93fff9e1d1fcade7857ce3b3e2aea258ee6fa39fc",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "2b796da179bee4f026fbaafde24a2f6ed5e0ecb57acfdb4a9d60917cb5ca44fd",
+        "final_sha256": "cf19bbd12bbb56ac7b8d3b79d00bf0b2a5ae69bd0c18496a70621b7927a2e213",
+        "mode": "COMMIT",
+        "part_id": "freecad_library__Concrete_block_14x39x19",
+        "rollback_verified": false,
+        "staged_sha256": "cf19bbd12bbb56ac7b8d3b79d00bf0b2a5ae69bd0c18496a70621b7927a2e213",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "ec2e6622b60e902806cd62391445c3646be7ffd6ac1914fb98048e565974596f",
+        "final_sha256": "80168a2cf4fbd11a546a5257301746e26fefe2440531544591225cd91ee8991f",
+        "mode": "COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_250",
+        "rollback_verified": false,
+        "staged_sha256": "80168a2cf4fbd11a546a5257301746e26fefe2440531544591225cd91ee8991f",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "d81ae03388a93f3bf0bb3f1424d5e7a46459047ce5d32d02261c9320dd214cff",
+        "final_sha256": "2b9fa11cdef5d95468482c9780ee3bbef4188fcbc365f073509bf682f62c4c96",
+        "mode": "COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_300",
+        "rollback_verified": false,
+        "staged_sha256": "2b9fa11cdef5d95468482c9780ee3bbef4188fcbc365f073509bf682f62c4c96",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "918fa52f51a6d50ff16e708fd14f019d80e3a4a05026c0ca0afd3606aef1aee2",
+        "final_sha256": "f2dc008a4b73979dced8a1ff816da4d485774eb4be8f124690cf3f5d3bdafe39",
+        "mode": "COMMIT",
+        "part_id": "voron_2__MIC6_Bed_V2_350",
+        "rollback_verified": false,
+        "staged_sha256": "f2dc008a4b73979dced8a1ff816da4d485774eb4be8f124690cf3f5d3bdafe39",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+        "final_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "mode": "COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_adafruit_LIS3DH",
+        "rollback_verified": false,
+        "staged_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+        "final_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "mode": "COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_generic_15.5mm_c_c",
+        "rollback_verified": false,
+        "staged_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "420ab0da732463a2a64d97310a75547c054b9298701c209d91e843e007b2da69",
+        "final_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "mode": "COMMIT",
+        "part_id": "voron_0__MiniSB_adxl_mount_ldo_15mm_c_c",
+        "rollback_verified": false,
+        "staged_sha256": "70c4a5d68736a4b2cbf976a2edb803a962b95a9da17a83b2fd322ab04cfb797b",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "b4243402e486dabb50c42714f4f0160d552f60a388402bc116547e01713e8ee6",
+        "final_sha256": "38778f6c675e3b750725ce36b17e3bb4ba7f9d65edcdaa4b896fc4b0077451e1",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_120",
+        "rollback_verified": false,
+        "staged_sha256": "38778f6c675e3b750725ce36b17e3bb4ba7f9d65edcdaa4b896fc4b0077451e1",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "084217b6b0fbcbb595dc3c5e22ed5e0f651e5effe2370057516806edc1bb3154",
+        "final_sha256": "38e22a751171ab7cca04499a74adca0b6520bf26a2ae2b83030999fa0258dcd9",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_130",
+        "rollback_verified": false,
+        "staged_sha256": "38e22a751171ab7cca04499a74adca0b6520bf26a2ae2b83030999fa0258dcd9",
+        "wal_event_count": 4
+      },
+      {
+        "before_sha256": "aa54155c802f5465b1ba51bf78b68f772986e454cec37970d8506fea1ebaee06",
+        "final_sha256": "dcd86dbad1427b9c98c28b5bf5a65b20e788594cedbabf4e7cfb24ef07d91cc3",
+        "mode": "COMMIT",
+        "part_id": "totemstep__Beam_140",
+        "rollback_verified": false,
+        "staged_sha256": "dcd86dbad1427b9c98c28b5bf5a65b20e788594cedbabf4e7cfb24ef07d91cc3",
+        "wal_event_count": 4
+      }
+    ],
+    "total_rollbacks": 2,
+    "verified_commits": 18,
+    "verified_rollbacks": 2
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "library_name": "bt40_standard",
+  "min_wall_thickness_mm": 1.5,
+  "max_tilt_deg": 60,
+  "holders": [
+    {
+      "holder_id": "BT40_STANDARD",
+      "steps": [
+        [
+          0,
+          18
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          45,
+          31.75
+        ],
+        [
+          65,
+          31.75
+        ]
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "tool_id": "BT40_STANDARD_1",
+      "flute_radius_mm": 1,
+      "flute_length_mm": 9,
+      "shank_radius_mm": 2,
+      "total_length_mm": 25,
+      "holder_id": "BT40_STANDARD",
+      "stiffness_weight": 1
+    },
+    {
+      "tool_id": "BT40_STANDARD_2",
+      "flute_radius_mm": 2.5,
+      "flute_length_mm": 16,
+      "shank_radius_mm": 3,
+      "total_length_mm": 32,
+      "holder_id": "BT40_STANDARD",
+      "stiffness_weight": 1.25
+    },
+    {
+      "tool_id": "BT40_STANDARD_3",
+      "flute_radius_mm": 5,
+      "flute_length_mm": 25,
+      "shank_radius_mm": 5,
+      "total_length_mm": 42,
+      "holder_id": "BT40_STANDARD",
+      "stiffness_weight": 1.6
+    }
+  ]
+}
